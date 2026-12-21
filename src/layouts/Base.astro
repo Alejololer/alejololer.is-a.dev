@@ -3,13 +3,14 @@ import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { SITE, person, t, type Lang } from '../data/profile';
 
-interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean }
-const { lang, noindex = false } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; alt?: Record<Lang, string>; article?: boolean }
+const { lang, noindex = false, article = false } = Astro.props;
 const c = t[lang];
 const title = Astro.props.title ?? c.meta.title;
 const description = Astro.props.description ?? c.meta.description;
 const canonical = new URL(Astro.url.pathname, SITE).href;
-const alt = { en: `${SITE}/`, es: `${SITE}/es/` };
+const paths = Astro.props.alt ?? { en: '/', es: '/es/' };
+const alt = { en: SITE + paths.en, es: SITE + paths.es };
 
 const personId = `${SITE}/#person`;
 const graph: Record<string, unknown>[] = [
@@ -29,11 +30,11 @@ const graph: Record<string, unknown>[] = [
     sameAs: [person.github, person.linkedin],
   },
   { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Alejololer', inLanguage: ['en', 'es'], publisher: { '@id': personId } },
-  { '@type': 'ProfilePage', '@id': `${canonical}#page`, url: canonical, name: title, inLanguage: lang,
+  { '@type': article ? 'TechArticle' : 'ProfilePage', '@id': `${canonical}#page`, ...(article && { headline: title, description, author: { '@id': personId } }), url: canonical, name: title, inLanguage: lang,
     dateModified: new Date().toISOString(),   // ponytail: build date = last deploy; switch to a hand-kept date if rebuilds without content changes become common
     isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': personId } },
 ];
-if (!noindex) graph.push({
+if (!noindex && !article) graph.push({
   '@type': 'FAQPage', '@id': `${canonical}#faq`, inLanguage: lang,
   mainEntity: c.faq.items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
@@ -57,7 +58,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
 
-  <meta property="og:type" content="profile" />
+  <meta property="og:type" content={article ? 'article' : 'profile'} />
   <meta property="og:site_name" content="Alejololer" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />

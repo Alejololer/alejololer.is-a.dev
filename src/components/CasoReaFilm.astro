@@ -1,0 +1,132 @@
+---
+// Case study: ReaFilm. Every number here comes from the project's own log (CAMBIOS.md, COMPARACION.md in the repo).
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { person, type Lang } from '../data/profile';
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/reafilm/*.webp', { eager: true });
+const img = (n: string) => imgs[`../assets/reafilm/${n}.webp`].default;
+const { lang } = Astro.props as { lang: Lang };
+const repo = `${person.github}/ReaFilm`;
+const L = {
+  en: {
+    title: 'ReaFilm: simulating film on a phone · Alejololer', desc: 'Case study: an Android app that develops RAW photos as physical film, with halation, dye-cloud grain and a paper print, in under 0.1 s of GPU time.',
+    home: '/', other: '/es/reafilm/', otherL: 'ES', cmd: 'cat ./reafilm/case-study',
+    h1: 'ReaFilm', sub: 'What if the phone developed film instead of applying a filter?',
+    lead: 'It started with a reel: an artist simulating film crystal by crystal, so heavy that the phone needed cooling. I wanted to know how much of that work you can actually see. The answer became an Android app that takes a RAW photo and develops it as film.',
+    facts: [['platform', 'Android 10+, RAW camera'], ['engine', 'GLSL compute, shared by phone and PC'], ['speed', '~60 ms of GPU per 12 MP photo'], ['status', 'prototype · open source']],
+    seeH: 'Same shot, two answers', see: ['The phone’s own photo', 'ReaFilm, Tungsteno 800'],
+    seeP: 'Left, what the phone’s camera makes. Right, the same shot from its RAW through a tungsten film. The red glow is halation: light crosses the emulsion, bounces off the base and exposes the red layer again.',
+    howH: 'Follow the light, not the crystals', howP: 'A crystal is far smaller than a pixel, so what reaches the eye is its statistics. The app simulates where the light goes and samples the rest.',
+    how: [['RAW in', 'Two exposures, so street lamps keep their real brightness.'], ['Film layers', 'Scene light becomes exposure on each layer, from measured film sensitivities.'], ['Halation', 'A blur pyramid spreads the light that bounces back.'], ['Grain', 'Dye clouds, calibrated the way film datasheets measure granularity.'], ['Lab', 'The print is balanced for the light of the scene, or for the wrong one on purpose.'], ['Paper', 'The negative is printed on simulated photographic paper.']],
+    testH: 'Does the shortcut show?', testP: 'Every shortcut had to beat an exact version. For grain, that meant building the heavy one too: every crystal, one by one.',
+    tests: [['12', 'rounds of a blind triangle test: three crops, one is different.'], ['9 / 12', 'the first time I could tell the shortcut apart. Failed.'], ['6 / 12', 'after fixing how dye clouds blur the image. Not distinguishable from chance (p ≈ 0.18).'], ['~1000×', 'faster: about 60 ms against more than a minute on the same phone.']],
+    filterP: 'Against a good colour filter matched in tone, the simulation looked more like film in 24 of 24 blind night pairs. One caveat: the only voter was me, and those renders were still overexposed on both sides.',
+    labH: 'Automatic, day or night', labP: 'Tungsten film shot in daylight turns blue; a real lab corrects it in the print. So does the app, using the light the phone measured. You can also lie to it.', labs: ['Automatic', 'Day', 'Night, in daylight'],
+    rollH: 'Eight rolls', rollP: 'One night street, eight films. Three start from published data of real stocks; the other five are variations that bend the physics.',
+    wrongH: 'What is still off', wrong: ['Halation is too strong on sunlit edges. The only public RAW + CineStill pair I found shows no such glow.', 'Daylight colours are about 25–30 % less saturated than spektrafilm, my reference simulator.', 'It has been tested on one phone. Others may need their own exposure calibration.'],
+    linkH: 'Look inside', link: 'Code on GitHub →', back: '← back home',
+    credit: 'Film profiles: spektrafilm by Andrea Volpato (CC BY-SA 4.0). Film names are the app’s own.',
+  },
+  es: {
+    title: 'ReaFilm: simular película en un teléfono · Alejololer', desc: 'Caso de estudio: una app Android que revela fotos RAW como película física, con halo, grano de nubes de tinte y copia en papel, en menos de 0,1 s de GPU.',
+    home: '/es/', other: '/reafilm/', otherL: 'EN', cmd: 'cat ./reafilm/caso-de-estudio',
+    h1: 'ReaFilm', sub: '¿Y si el teléfono revelara película en vez de poner un filtro?',
+    lead: 'Empezó con un reel: un artista simulaba la película cristal por cristal, algo tan pesado que tenía que enfriar el teléfono. Quise saber cuánto de ese trabajo se alcanza a ver. La respuesta terminó siendo una app Android que toma una foto RAW y la revela como película.',
+    facts: [['plataforma', 'Android 10+, cámara con RAW'], ['motor', 'GLSL compute, el mismo en teléfono y PC'], ['velocidad', '~60 ms de GPU por foto de 12 MP'], ['estado', 'prototipo · código abierto']],
+    seeH: 'La misma toma, dos respuestas', see: ['La foto del propio teléfono', 'ReaFilm, Tungsteno 800'],
+    seeP: 'A la izquierda, lo que hace la cámara del teléfono. A la derecha, la misma toma desde su RAW, con una película de tungsteno. El resplandor rojo es el halo: la luz atraviesa la emulsión, rebota en la base y vuelve a exponer la capa roja.',
+    howH: 'Seguir la luz, no los cristales', howP: 'Un cristal es mucho más pequeño que un píxel, así que lo que llega al ojo es su estadística. La app simula a dónde va la luz y el resto lo muestrea.',
+    how: [['Entra el RAW', 'Dos exposiciones, para que las farolas conserven su brillo real.'], ['Capas', 'La luz de la escena pasa a exposición en cada capa, con sensibilidades medidas de películas.'], ['Halo', 'Una pirámide de desenfoques reparte la luz que rebota.'], ['Grano', 'Nubes de tinte, calibradas como mide el grano una hoja técnica.'], ['Laboratorio', 'La copia se equilibra para la luz de la escena, o para la equivocada a propósito.'], ['Papel', 'El negativo se copia en papel fotográfico simulado.']],
+    testH: '¿Se nota el atajo?', testP: 'Cada atajo tuvo que medirse contra una versión exacta. Para el grano hubo que construir también la pesada: todos los cristales, uno por uno.',
+    tests: [['12', 'rondas de una prueba a ciegas del triángulo: tres recortes, uno es distinto.'], ['9 / 12', 'la primera vez: sí distinguía el atajo. Reprobado.'], ['6 / 12', 'después de corregir cómo las nubes de tinte difuminan la imagen. No se distingue del azar (p ≈ 0,18).'], ['~1000×', 'más rápido: unos 60 ms contra más de un minuto en el mismo teléfono.']],
+    filterP: 'Contra un buen filtro igualado en tono, la simulación se pareció más a una película en 24 de 24 pares nocturnos a ciegas. Con una salvedad: el único que votó fui yo, y esas imágenes todavía salían sobreexpuestas en ambos lados.',
+    labH: 'Automático, día o noche', labP: 'Una película de tungsteno usada de día sale azul, y un laboratorio lo corrige en la copia. La app también, con la luz que midió el teléfono. Y si quieres, puedes mentirle.', labs: ['Automático', 'Día', 'Noche, a pleno día'],
+    rollH: 'Ocho rollos', rollP: 'Una calle de noche, ocho películas. Tres parten de datos publicados de películas reales; las otras cinco son variaciones que doblan la física.',
+    wrongH: 'Lo que todavía falla', wrong: ['El halo es demasiado fuerte en bordes con sol. El único par público de RAW + CineStill que encontré no muestra ese resplandor.', 'De día los colores salen cerca de un 25–30 % menos saturados que en spektrafilm, mi simulador de referencia.', 'Está probada en un solo teléfono. Otros quizá necesiten su propia calibración de exposición.'],
+    linkH: 'Mira por dentro', link: 'Código en GitHub →', back: '← volver al inicio',
+    credit: 'Perfiles de película: spektrafilm, de Andrea Volpato (CC BY-SA 4.0). Los nombres de los rollos son propios de la app.',
+  },
+}[lang];
+const rolls = [['portra400', 'Retrato 400'], ['vision500t', 'Tungsteno 800'], ['gold200', 'Oro 200'], ['fenix200', 'Fénix 200'], ['purpura', 'Púrpura'], ['redscale', 'Redscale'], ['bn_rojo', 'B/N + rojo'], ['azul', 'Azul']];
+---
+<Base lang={lang} title={L.title} description={L.desc} alt={{ en: '/reafilm/', es: '/es/reafilm/' }} article>
+  <main class="caso">
+    <header>
+      <nav class="mono"><a href={L.home}>{L.back}</a><a href={L.other} hreflang={L.otherL.toLowerCase()}>{L.otherL}</a></nav>
+      <p class="mono cmd">{L.cmd}</p>
+      <h1>{L.h1}</h1>
+      <p class="sub">{L.sub}</p>
+      <p class="lead">{L.lead}</p>
+      <dl class="term">{L.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </header>
+
+    <article>
+      <h2>{L.seeH}</h2>
+      <div class="two">
+        {['telefono', 'reafilm'].map((n, i) => <figure><Image src={img(n)} alt={L.see[i]} widths={[450, 900]} sizes="(max-width: 640px) 100vw, 45vw" loading="eager" /><figcaption>{L.see[i]}</figcaption></figure>)}
+        {['halo-telefono', 'halo-reafilm'].map((n, i) => <figure><Image src={img(n)} alt={`${L.see[i]}, 100 %`} widths={[600, 1200]} sizes="(max-width: 640px) 100vw, 45vw" /></figure>)}
+      </div>
+      <p class="lead">{L.seeP}</p>
+    </article>
+
+    <article>
+      <h2>{L.howH}</h2>
+      <p class="lead">{L.howP}</p>
+      <ol class="includes">{L.how.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ol>
+    </article>
+
+    <article>
+      <h2>{L.testH}</h2>
+      <p class="lead">{L.testP}</p>
+      <dl class="nums">{L.tests.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p class="lead">{L.filterP}</p>
+    </article>
+
+    <article>
+      <h2>{L.labH}</h2>
+      <p class="lead">{L.labP}</p>
+      <div class="three">{['auto', 'dia', 'noche'].map((n, i) => <figure><Image src={img(`lab-${n}`)} alt={L.labs[i]} widths={[300, 600]} sizes="30vw" /><figcaption>{L.labs[i]}</figcaption></figure>)}</div>
+    </article>
+
+    <article>
+      <h2>{L.rollH}</h2>
+      <p class="lead">{L.rollP}</p>
+      <div class="rolls">{rolls.map(([id, n]) => <figure><Image src={img(`film-${id}`)} alt={n} widths={[240, 480]} sizes="(max-width: 640px) 45vw, 22vw" /><figcaption>{n}</figcaption></figure>)}</div>
+    </article>
+
+    <article>
+      <h2>{L.wrongH}</h2>
+      <ul class="wrong">{L.wrong.map(w => <li>{w}</li>)}</ul>
+    </article>
+
+    <article>
+      <h2>{L.linkH}</h2>
+      <a class="btn" href={repo} target="_blank" rel="noopener">{L.link}</a>
+      <p class="mono">{L.credit}</p>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .caso { padding: 4rem var(--gutter) 8rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7rem; background: #000c }
+  header, article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem }
+  nav { display: flex; justify-content: space-between; margin-bottom: 4rem }
+  nav a { text-decoration: none; padding: .5rem 0 } nav a:hover { color: var(--hi) }
+  figure { margin: 0 } figure img { width: 100% }
+  figcaption { font: 1.25rem/1.3 var(--font-mono); color: #cfcfcf; padding-top: .4rem }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 76rem }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 76rem }
+  .rolls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 76rem }
+  ol.includes { list-style: none; padding: 0; grid-template-columns: repeat(3, 1fr) } ol.includes li { background: #000d; padding: 1.25rem }
+  .nums { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 62rem }
+  .nums dt { font: 700 clamp(2rem, 4vw, 3.5rem)/1.1 var(--font-sans); letter-spacing: -.03em; color: var(--hi) }
+  .nums dd { margin: 0; color: #cfcfcf; max-width: 34ch }
+  .wrong { padding-left: 1.1rem; display: grid; gap: .75rem; max-width: 62ch; color: #cfcfcf; font-size: 1.15rem }
+  :global(.crt) { display: none }   /* the photos are the evidence here: no scanlines over them */
+  .btn { margin-bottom: 1rem }
+  @media (max-width: 640px) {
+    .caso { gap: 5rem; padding-top: 1.5rem }
+    .two { gap: .5rem } .three { gap: .5rem }
+    .rolls { grid-template-columns: 1fr 1fr } ol.includes, .nums { grid-template-columns: 1fr }
+  }
+</style>

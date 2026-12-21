@@ -114,6 +114,7 @@ const year = (when: string) => when.split(' — ')[0].split(' ').pop();
             <h3><span class="plain">{l.name}</span><Cut deco text={l.name} /></h3>
             <p class="mono tape">{c.shipped.friction}: {l.friction}</p>
             <p>{l.desc}</p>
+            {'page' in l && <a class="open" href={l.page}>[ {c.lab.caseStudy} ]</a>}
             <a class="open" href={l.url} {...ext}>[ github ]</a>
           </article>
         ))}</div>
