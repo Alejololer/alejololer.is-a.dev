@@ -22,8 +22,9 @@ const L = {
     tests: [['12', 'rounds of a blind triangle test: three crops, one is different.'], ['9 / 12', 'the first time I could tell the shortcut apart. Failed.'], ['6 / 12', 'after fixing how dye clouds blur the image. Not distinguishable from chance (p ≈ 0.18).'], ['~1000×', 'faster: about 60 ms against more than a minute on the same phone.']],
     filterP: 'Against a good colour filter matched in tone, the simulation looked more like film in 24 of 24 blind night pairs. One caveat: the only voter was me, and those renders were still overexposed on both sides.',
     labH: 'Automatic, day or night', labP: 'Tungsten film shot in daylight turns blue; a real lab corrects it in the print. So does the app, using the light the phone measured. You can also lie to it.', labs: ['Automatic', 'Day', 'Night, in daylight'],
-    flipH: 'A camera that folds', flipP: 'On a Galaxy Z Flip the phone becomes part of the camera. Half-folded it stands on a table or turns into a waist-level finder. The outer screen shows whoever is posing the film live and the countdown, which an open palm also starts. And on any phone, two shots can be blended into a single photo: a double exposure.',
-    rollH: 'Eight rolls', rollP: 'One night street, eight films. Three start from published data of real stocks; the other five are variations that bend the physics.',
+    uiH: 'No photography degree required', uiP: 'The first interface talked like an old camera: rolls, a lab, a lever to advance the film. Even I, who had followed every step of it, could not say why there were three menus for the same thing. It was redone from scratch around one idea: presets, and a custom mode to pick any film and move the sliders. Every technical word was replaced, or explained right next to it.', uiAlt: 'The preset picker: each film with a day example, a night example and one line on what it does',
+    flipH: 'A camera that folds', flipP: 'On a Galaxy Z Flip the phone becomes part of the camera. Half-folded it stands on a table or turns into a waist-level finder. The outer screen shows whoever is posing the film live and the countdown, which an open palm also starts. Closed, it takes selfies with the main cameras: tap the picture and it shoots. And on any phone, two shots can be blended into a single photo: a double exposure.',
+    rollH: 'Eight films', rollP: 'One night street, eight times. Three start from published data of real stocks; the other five are variations that bend the physics.',
     wrongH: 'What is still off', wrong: ['A street lamp is far brighter than a phone sensor can record. The app tries to measure it with a third, very short exposure; when it cannot, the size of the glow rests on an estimate. The night photos on this page use that estimate.', 'By day I could check it against only one public RAW + CineStill pair. The real scan is still more saturated than my version, though part of that may be the lab’s own editing.', 'The glow of the films that have an anti-halation layer has not been compared with real night photos yet.', 'It has been tested on one phone. Others may need their own exposure calibration.'],
     linkH: 'Look inside', link: 'Code on GitHub →', back: '← back home',
     credit: 'Film profiles: spektrafilm by Andrea Volpato (CC BY-SA 4.0). Film names are the app’s own.',
@@ -42,11 +43,12 @@ const L = {
     tests: [['12', 'rondas de una prueba a ciegas del triángulo: tres recortes, uno es distinto.'], ['9 / 12', 'la primera vez: sí distinguía el atajo. Reprobado.'], ['6 / 12', 'después de corregir cómo las nubes de tinte difuminan la imagen. No se distingue del azar (p ≈ 0,18).'], ['~1000×', 'más rápido: unos 60 ms contra más de un minuto en el mismo teléfono.']],
     filterP: 'Contra un buen filtro igualado en tono, la simulación se pareció más a una película en 24 de 24 pares nocturnos a ciegas. Con una salvedad: el único que votó fui yo, y esas imágenes todavía salían sobreexpuestas en ambos lados.',
     labH: 'Automático, día o noche', labP: 'Una película de tungsteno usada de día sale azul, y un laboratorio lo corrige en la copia. La app también, con la luz que midió el teléfono. Y si quieres, puedes mentirle.', labs: ['Automático', 'Día', 'Noche, a pleno día'],
-    flipH: 'Una cámara que se dobla', flipP: 'En un Galaxy Z Flip el teléfono pasa a ser parte de la cámara. A medio doblar se para en una mesa o se vuelve un visor de cintura. La pantalla de afuera le muestra a quien posa la película en vivo y la cuenta atrás, que también empieza mostrando la palma. Y en cualquier teléfono se pueden mezclar dos fotos en una sola: doble exposición.',
-    rollH: 'Ocho rollos', rollP: 'Una calle de noche, ocho películas. Tres parten de datos publicados de películas reales; las otras cinco son variaciones que doblan la física.',
+    uiH: 'Sin saber de fotografía', uiP: 'La primera interfaz hablaba como una cámara antigua: rollos, laboratorio, una palanca para pasar la foto. Ni yo, que seguí cada paso, entendía por qué había tres menús para lo mismo. Se rehízo desde cero con una sola idea: presets, y un modo personalizado para elegir cualquier película y mover los controles. Cada palabra técnica se cambió, o se explica ahí mismo.', uiAlt: 'El selector de presets: cada película con un ejemplo de día, uno de noche y una línea que dice qué hace',
+    flipH: 'Una cámara que se dobla', flipP: 'En un Galaxy Z Flip el teléfono pasa a ser parte de la cámara. A medio doblar se para en una mesa o se vuelve un visor de cintura. La pantalla de afuera le muestra a quien posa la película en vivo y la cuenta atrás, que también empieza mostrando la palma. Cerrado, toma selfies con las cámaras principales: tocas la imagen y dispara. Y en cualquier teléfono se pueden mezclar dos fotos en una sola: doble exposición.',
+    rollH: 'Ocho películas', rollP: 'Una calle de noche, ocho veces. Tres parten de datos publicados de películas reales; las otras cinco son variaciones que doblan la física.',
     wrongH: 'Lo que todavía falla', wrong: ['Una farola brilla mucho más de lo que registra el sensor de un teléfono. La app intenta medirla con una tercera exposición, muy corta; cuando no puede, el tamaño del resplandor depende de una estimación. Las fotos de noche de esta página usan esa estimación.', 'De día solo pude compararla con un par público de RAW + CineStill. El escaneo real sigue siendo más saturado que mi versión, aunque una parte puede ser edición del laboratorio.', 'El resplandor de las películas con capa antihalo todavía no está comparado con fotos nocturnas reales.', 'Está probada en un solo teléfono. Otros quizá necesiten su propia calibración de exposición.'],
     linkH: 'Mira por dentro', link: 'Código en GitHub →', back: '← volver al inicio',
-    credit: 'Perfiles de película: spektrafilm, de Andrea Volpato (CC BY-SA 4.0). Los nombres de los rollos son propios de la app.',
+    credit: 'Perfiles de película: spektrafilm, de Andrea Volpato (CC BY-SA 4.0). Los nombres de las películas son propios de la app.',
   },
 }[lang];
 const rolls = [['portra400', 'Retrato 400'], ['vision500t', 'Tungsteno 800'], ['gold200', 'Oro 200'], ['fenix200', 'Fénix 200'], ['purpura', 'Púrpura'], ['redscale', 'Redscale'], ['bn_rojo', 'B/N + rojo'], ['azul', 'Azul']];
@@ -97,6 +99,12 @@ const rolls = [['portra400', 'Retrato 400'], ['vision500t', 'Tungsteno 800'], ['
     </article>
 
     <article>
+      <h2>{L.uiH}</h2>
+      <p class="lead">{L.uiP}</p>
+      <figure class="ui"><Image src={img('presets')} alt={L.uiAlt} widths={[474, 948]} sizes="(max-width: 640px) 100vw, 42rem" /></figure>
+    </article>
+
+    <article>
       <h2>{L.flipH}</h2>
       <p class="lead">{L.flipP}</p>
     </article>
@@ -123,6 +131,7 @@ const rolls = [['portra400', 'Retrato 400'], ['vision500t', 'Tungsteno 800'], ['
   figcaption { font: 1.25rem/1.3 var(--font-mono); color: #cfcfcf; padding-top: .4rem }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 76rem }
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 76rem }
+  .ui { max-width: 42rem }
   .rolls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 76rem }
   ol.includes { list-style: none; padding: 0; grid-template-columns: repeat(3, 1fr) } ol.includes li { background: #000d; padding: 1.25rem }
   .nums { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 62rem }
