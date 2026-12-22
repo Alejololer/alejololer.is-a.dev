@@ -22,8 +22,9 @@ const L = {
     tests: [['12', 'rounds of a blind triangle test: three crops, one is different.'], ['9 / 12', 'the first time I could tell the shortcut apart. Failed.'], ['6 / 12', 'after fixing how dye clouds blur the image. Not distinguishable from chance (p ≈ 0.18).'], ['~1000×', 'faster: about 60 ms against more than a minute on the same phone.']],
     filterP: 'Against a good colour filter matched in tone, the simulation looked more like film in 24 of 24 blind night pairs. One caveat: the only voter was me, and those renders were still overexposed on both sides.',
     labH: 'Automatic, day or night', labP: 'Tungsten film shot in daylight turns blue; a real lab corrects it in the print. So does the app, using the light the phone measured. You can also lie to it.', labs: ['Automatic', 'Day', 'Night, in daylight'],
+    flipH: 'A camera that folds', flipP: 'On a Galaxy Z Flip the phone becomes part of the camera. Half-folded it stands on a table or turns into a waist-level finder. The outer screen shows the live film, the countdown and the developed photo to whoever is posing. Folding it a little can advance the film, and if you do not advance it, the next shot lands on the same frame: a double exposure.',
     rollH: 'Eight rolls', rollP: 'One night street, eight films. Three start from published data of real stocks; the other five are variations that bend the physics.',
-    wrongH: 'What is still off', wrong: ['The halation strength is tuned by eye against real CineStill night photos, about 7× the physical starting value.', 'Halation is too strong on sunlit edges. The only public RAW + CineStill pair I found shows no such glow.', 'Daylight colours are about 25–30 % less saturated than spektrafilm, my reference simulator.', 'It has been tested on one phone. Others may need their own exposure calibration.'],
+    wrongH: 'What is still off', wrong: ['A street lamp is far brighter than a phone sensor can record. The app tries to measure it with a third, very short exposure; when it cannot, the size of the glow rests on an estimate. The night photos on this page use that estimate.', 'By day I could check it against only one public RAW + CineStill pair. The real scan is still more saturated than my version, though part of that may be the lab’s own editing.', 'The glow of the films that have an anti-halation layer has not been compared with real night photos yet.', 'It has been tested on one phone. Others may need their own exposure calibration.'],
     linkH: 'Look inside', link: 'Code on GitHub →', back: '← back home',
     credit: 'Film profiles: spektrafilm by Andrea Volpato (CC BY-SA 4.0). Film names are the app’s own.',
   },
@@ -41,8 +42,9 @@ const L = {
     tests: [['12', 'rondas de una prueba a ciegas del triángulo: tres recortes, uno es distinto.'], ['9 / 12', 'la primera vez: sí distinguía el atajo. Reprobado.'], ['6 / 12', 'después de corregir cómo las nubes de tinte difuminan la imagen. No se distingue del azar (p ≈ 0,18).'], ['~1000×', 'más rápido: unos 60 ms contra más de un minuto en el mismo teléfono.']],
     filterP: 'Contra un buen filtro igualado en tono, la simulación se pareció más a una película en 24 de 24 pares nocturnos a ciegas. Con una salvedad: el único que votó fui yo, y esas imágenes todavía salían sobreexpuestas en ambos lados.',
     labH: 'Automático, día o noche', labP: 'Una película de tungsteno usada de día sale azul, y un laboratorio lo corrige en la copia. La app también, con la luz que midió el teléfono. Y si quieres, puedes mentirle.', labs: ['Automático', 'Día', 'Noche, a pleno día'],
+    flipH: 'Una cámara que se dobla', flipP: 'En un Galaxy Z Flip el teléfono pasa a ser parte de la cámara. A medio doblar se para en una mesa o se vuelve un visor de cintura. La pantalla de afuera le muestra a quien posa la película en vivo, la cuenta atrás y la foto revelada. Doblarlo un poco puede pasar la foto, y si no la pasas, el siguiente disparo cae en el mismo cuadro: doble exposición.',
     rollH: 'Ocho rollos', rollP: 'Una calle de noche, ocho películas. Tres parten de datos publicados de películas reales; las otras cinco son variaciones que doblan la física.',
-    wrongH: 'Lo que todavía falla', wrong: ['La fuerza del halo está ajustada contra fotos nocturnas reales de CineStill, unas 7 veces el valor físico de partida.', 'El halo es demasiado fuerte en bordes con sol. El único par público de RAW + CineStill que encontré no muestra ese resplandor.', 'De día los colores salen cerca de un 25–30 % menos saturados que en spektrafilm, mi simulador de referencia.', 'Está probada en un solo teléfono. Otros quizá necesiten su propia calibración de exposición.'],
+    wrongH: 'Lo que todavía falla', wrong: ['Una farola brilla mucho más de lo que registra el sensor de un teléfono. La app intenta medirla con una tercera exposición, muy corta; cuando no puede, el tamaño del resplandor depende de una estimación. Las fotos de noche de esta página usan esa estimación.', 'De día solo pude compararla con un par público de RAW + CineStill. El escaneo real sigue siendo más saturado que mi versión, aunque una parte puede ser edición del laboratorio.', 'El resplandor de las películas con capa antihalo todavía no está comparado con fotos nocturnas reales.', 'Está probada en un solo teléfono. Otros quizá necesiten su propia calibración de exposición.'],
     linkH: 'Mira por dentro', link: 'Código en GitHub →', back: '← volver al inicio',
     credit: 'Perfiles de película: spektrafilm, de Andrea Volpato (CC BY-SA 4.0). Los nombres de los rollos son propios de la app.',
   },
@@ -92,6 +94,11 @@ const rolls = [['portra400', 'Retrato 400'], ['vision500t', 'Tungsteno 800'], ['
       <h2>{L.rollH}</h2>
       <p class="lead">{L.rollP}</p>
       <div class="rolls">{rolls.map(([id, n]) => <figure><Image src={img(`film-${id}`)} alt={n} widths={[240, 480]} sizes="(max-width: 640px) 45vw, 22vw" /><figcaption>{n}</figcaption></figure>)}</div>
+    </article>
+
+    <article>
+      <h2>{L.flipH}</h2>
+      <p class="lead">{L.flipP}</p>
     </article>
 
     <article>
