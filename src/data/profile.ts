@@ -1,6 +1,8 @@
 import virtus from '../assets/sites/virtus.png';
 import asia from '../assets/sites/asia-motors.png';
 import carino from '../assets/sites/con-carino.png';
+import reafilm from '../assets/reafilm/reafilm.webp';
+import proconcompat from '../assets/proconcompat/ventana.webp';
 
 export type Lang = 'en' | 'es';
 
@@ -94,9 +96,10 @@ export const t = {
     lab: {
       title: 'Side projects',
       caseStudy: 'case study',
+      // an item with a `page` has a case study: it is highlighted. Keep those first
       items: [
-        { name: 'ReaFilm', url: gh('ReaFilm'), page: '/reafilm/', desc: 'Android app that develops RAW photos as physical film: halation, grain and a paper print, on the phone’s GPU.', friction: 'filters that only imitate the colours of film.' },
-        { name: 'ProConCompat', page: '/proconcompat/', desc: 'Windows app that turns the Switch Pro Controller into an Xbox pad, over cable and Bluetooth, without Steam Input.', friction: 'a controller that only works over cable if Steam is open.' },
+        { name: 'ReaFilm', url: gh('ReaFilm'), page: '/reafilm/', img: reafilm, alt: 'A street at night developed with ReaFilm: the lamps glow red', desc: 'Android app that develops your photos as if they were shot on film: the glow of the lights, the grain and the paper print.', friction: 'filters that only imitate the colours of film.' },
+        { name: 'ProConCompat', page: '/proconcompat/', img: proconcompat, alt: 'The ProConCompat window, in Spanish: connected by cable, ready to play', desc: 'Windows app that makes the Nintendo Switch Pro Controller work as an Xbox one, with or without the cable, and without Steam open.', friction: 'a controller that only works over cable if Steam is open.' },
         { name: 'usdx-autochart', url: gh('usdx-autochart'), desc: 'Generates singable UltraStar Deluxe karaoke charts from audio.', friction: 'charting every song by hand.' },
         { name: 'RAG_Presidentes', url: gh('RAG_Presidentes'), desc: 'AI answers that look things up in presidential data first (RAG).', friction: 'digging through pages for one fact.' },
         { name: 'TripTikBot', url: gh('TripTikBot'), desc: 'AI agent that finds travel experiences.', friction: 'planning a trip across twenty open tabs.' },
@@ -209,8 +212,8 @@ export const t = {
       title: 'Proyectos personales',
       caseStudy: 'caso de estudio',
       items: [
-        { name: 'ReaFilm', url: gh('ReaFilm'), page: '/es/reafilm/', desc: 'App Android que revela fotos RAW como película física: halo, grano y copia en papel, en la GPU del teléfono.', friction: 'filtros que solo imitan los colores de la película.' },
-        { name: 'ProConCompat', page: '/es/proconcompat/', desc: 'App de Windows que convierte el Switch Pro Controller en un mando de Xbox, por cable y por Bluetooth, sin Steam Input.', friction: 'un mando que por cable solo funciona con Steam abierto.' },
+        { name: 'ReaFilm', url: gh('ReaFilm'), page: '/es/reafilm/', img: reafilm, alt: 'Una calle de noche revelada con ReaFilm: las farolas brillan en rojo', desc: 'App de Android que revela tus fotos como si fueran de rollo: el resplandor de las luces, el grano y la copia en papel.', friction: 'filtros que solo imitan los colores de la película.' },
+        { name: 'ProConCompat', page: '/es/proconcompat/', img: proconcompat, alt: 'La ventana de ProConCompat: conectado por cable, listo para jugar', desc: 'App de Windows que hace funcionar el Pro Controller, el mando grande de la Nintendo Switch, como uno de Xbox, con cable o sin cable, y sin abrir Steam.', friction: 'un mando que por cable solo funciona con Steam abierto.' },
         { name: 'usdx-autochart', url: gh('usdx-autochart'), desc: 'Genera canciones de karaoke UltraStar Deluxe a partir de audio.', friction: 'armar a mano la partitura de cada canción.' },
         { name: 'RAG_Presidentes', url: gh('RAG_Presidentes'), desc: 'Respuestas de IA que primero buscan en datos de presidentes (RAG).', friction: 'buscar un dato entre páginas y páginas.' },
         { name: 'TripTikBot', url: gh('TripTikBot'), desc: 'Agente de IA para encontrar experiencias de viaje.', friction: 'planear un viaje con veinte pestañas abiertas.' },

@@ -1,7 +1,9 @@
 ---
 // Case study: ReaFilm. Every number here comes from the project's own log (CAMBIOS.md, COMPARACION.md in the repo).
+// The story in plain words; the jargon only in the `...T` strings (Cap.astro, `tech`).
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
+import Caso from './Caso.astro';
+import Cap from './Cap.astro';
 import { person, type Lang } from '../data/profile';
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/reafilm/*.webp', { eager: true });
 const img = (n: string) => imgs[`../assets/reafilm/${n}.webp`].default;
@@ -9,140 +11,118 @@ const { lang } = Astro.props as { lang: Lang };
 const repo = `${person.github}/ReaFilm`;
 const L = {
   en: {
-    title: 'ReaFilm: simulating film on a phone · Alejololer', desc: 'Case study: an Android app that develops RAW photos as physical film, with halation, dye-cloud grain and a paper print, in under 0.1 s of GPU time.',
-    home: '/', other: '/es/reafilm/', otherL: 'ES', cmd: 'cat ./reafilm/case-study',
+    title: 'ReaFilm: simulating film on a phone · Alejololer', desc: 'Case study: an Android app that develops your photos the way film would, instead of adding a filter. How it works, how it was tested and what is still off.',
+    caps: ['Evidence', 'Method', 'Blind test', 'Light', 'Films', 'Interface', 'In the hand', 'Still off', 'Code'], stamp: 'PROTOTYPE',
     h1: 'ReaFilm', sub: 'What if the phone developed film instead of applying a filter?',
-    lead: 'It started with a reel: an artist simulating film crystal by crystal, so heavy that the phone needed cooling. I wanted to know how much of that work you can actually see. The answer became an Android app that takes a RAW photo and develops it as film.',
-    facts: [['platform', 'Android 10+, RAW camera'], ['engine', 'GLSL compute, shared by phone and PC'], ['speed', '~60 ms of GPU per 12 MP photo'], ['status', 'prototype · open source']],
+    lead: 'It started with a short video: an artist recreating photographic film speck by speck, so heavy that the phone needed cooling. I wanted to know how much of that work you can actually see. The answer became an Android app that takes a photo and develops it as if it were on film.',
+    facts: [['problem', 'Filters copy the colours of film, not the way it behaves.'], ['idea', 'Imitate what light does inside the film.'], ['result', 'The heavy part takes under a tenth of a second per photo, on the phone itself.'], ['status', 'A working prototype. Anyone can read its code.']],
+    factsTech: 'Android 10+, RAW camera. GLSL compute engine shared by phone and PC, ~60 ms of GPU per 12 MP photo.',
     seeH: 'Same shot, two answers', see: ['The phone’s own photo', 'ReaFilm, Tungsteno 800'],
-    seeP: 'Left, what the phone’s camera makes. Right, the same shot from its RAW through a tungsten film. The red glow is halation: light crosses the emulsion, bounces off the base and exposes the red layer again.',
-    howH: 'Follow the light, not the crystals', howP: 'A crystal is far smaller than a pixel, so what reaches the eye is its statistics. The app simulates where the light goes and samples the rest.',
-    how: [['RAW in', 'Two exposures, so street lamps keep their real brightness.'], ['Film layers', 'Scene light becomes exposure on each layer, from measured film sensitivities.'], ['Halation', 'A blur pyramid spreads the light that bounces back.'], ['Grain', 'Dye clouds, calibrated the way film datasheets measure granularity.'], ['Lab', 'The print is balanced for the light of the scene, or for the wrong one on purpose.'], ['Paper', 'The negative is printed on simulated photographic paper.']],
-    testH: 'Does the shortcut show?', testP: 'The main shortcuts were measured against exact versions. For grain, that meant building the heavy one too: every crystal, one by one.',
-    tests: [['12', 'rounds of a blind triangle test: three crops, one is different.'], ['9 / 12', 'the first time I could tell the shortcut apart. Failed.'], ['6 / 12', 'after fixing how dye clouds blur the image. Not distinguishable from chance (p ≈ 0.18).'], ['~1000×', 'faster: about 60 ms against more than a minute on the same phone.']],
-    filterP: 'Against a good colour filter matched in tone, the simulation looked more like film in 24 of 24 blind night pairs. One caveat: the only voter was me, and those renders were still overexposed on both sides.',
-    labH: 'Automatic, day or night', labP: 'Tungsten film shot in daylight turns blue; a real lab corrects it in the print. So does the app, using the light the phone measured. You can also lie to it.', labs: ['Automatic', 'Day', 'Night, in daylight'],
-    uiH: 'No photography degree required', uiP: 'The first interface talked like an old camera: rolls, a lab, a lever to advance the film. Even I, who had followed every step of it, could not say why there were three menus for the same thing. It was redone from scratch around one idea: presets, and a custom mode to pick any film and move the sliders. Every technical word was replaced, or explained right next to it.', uiAlt: 'The preset picker: each film with a day example, a night example and one line on what it does',
-    flipH: 'A camera that folds', flipP: 'On a Galaxy Z Flip the phone becomes part of the camera. Half-folded it stands on a table or turns into a waist-level finder. The outer screen shows whoever is posing the film live and the countdown, which an open palm also starts. Closed, it takes selfies with the main cameras: tap the picture and it shoots. And on any phone, two shots can be blended into a single photo: a double exposure.',
-    rollH: 'Eight films', rollP: 'One night street, eight times. Three start from published data of real stocks; the other five are variations that bend the physics.',
-    wrongH: 'What is still off', wrong: ['A street lamp is far brighter than a phone sensor can record. The app tries to measure it with a third, very short exposure; when it cannot, the size of the glow rests on an estimate. The night photos on this page use that estimate.', 'By day I could check it against only one public RAW + CineStill pair. The real scan is still more saturated than my version, though part of that may be the lab’s own editing.', 'The glow of the films that have an anti-halation layer has not been compared with real night photos yet.', 'It has been tested on one phone. Others may need their own exposure calibration.'],
-    linkH: 'Look inside', link: 'Code on GitHub →', back: '← back home',
+    seeP: 'On the left, the photo the phone’s camera makes. On the right, the same shot developed by the app. Look at the street lamps: that red glow is not painted on top. It appears because the app imitates the path light takes inside the film.',
+    seeT: 'The glow is called halation: light crosses the emulsion, bounces off the base and exposes the red layer again. The right-hand photo starts from the RAW file, the sensor data before the phone edits it.',
+    howH: 'Follow the light, not the specks', howP: 'Film is made of crystals far too small to see one by one. What the eye gets is the whole. So the app works out where the light goes and recreates that whole, in six steps.',
+    how: [['The shot', 'Two photos with different exposure, so street lamps keep their real brightness.'], ['The layers', 'Film has several layers, each sensitive to its own part of the light. The app works out how much reaches each one.'], ['The glow', 'Strong light bounces back inside the film and spills around.'], ['The grain', 'The fine texture of film, adjusted the way manufacturers measure it.'], ['The lab', 'Colour is corrected for the light there was, or for the wrong one on purpose.'], ['The paper', 'The result is printed on simulated photographic paper.']],
+    howT: 'Per-layer exposure from measured film sensitivities, a blur pyramid for halation, and statistically sampled dye clouds for grain, calibrated like the granularity on a film datasheet.',
+    testH: 'Does the shortcut show?', testP: 'The exact way is to compute every speck, and it takes more than a minute per photo. To find out whether my fast version gave itself away, I built the slow one too and tested myself blind: three crops, find the one that is different.',
+    tests: [['12', 'rounds, with three crops each.'], ['9 / 12', 'right the first time. The shortcut showed: failed.'], ['6 / 12', 'right after fixing it. Not enough to tell it from guessing.'], ['~1000×', 'faster than the exact version, on the same phone.']],
+    filterP: 'I also compared it with a good colour filter. In 24 out of 24 pairs of night photos, the simulation looked more like film. One caveat: the only voter was me, and those images were still too bright on both sides.',
+    testT: 'Triangle test, p ≈ 0.18 on the second run. What gave the first one away was how dye clouds blur the image. The colour filter was matched in tone.',
+    labH: 'Automatic, day or night', labP: 'Some films are made for warm artificial light. Use them by day and everything turns blue, so a lab corrects it when printing. The app does the same on its own. And if you like the blue, you can lie to it and say it was night.', labs: ['Automatic', 'Day', 'Night, in daylight'],
+    labT: 'This is tungsten film. The print is balanced with the light the phone measured.',
+    rollH: 'Eight films', rollP: 'The same street at night, eight times. Three start from films that exist; the other five are variations that bend the rules.',
+    rollT: 'The three real ones use published data for each stock; the rest change the physics of the model.',
+    uiH: 'No photography degree required', uiP: 'The first version talked like an old camera: rolls, a lab, a lever to advance the film. Even I, who had followed every step of it, could not say why there were three menus for the same thing. It was redone from scratch around one idea: pick a look and shoot. If you want more control, there is a custom mode. Every technical word was replaced, or explained right next to it.', uiAlt: 'The preset picker: each film with a day example, a night example and one line on what it does',
+    flipH: 'A camera that folds', flipP: 'On a folding phone (a Galaxy Z Flip), the phone itself becomes part of the camera. Half-folded, it stands on a table by itself. The outer screen shows whoever is posing how the photo will look, with a countdown you can also start by showing your palm. Closed, it takes selfies with the main cameras: tap the picture and it shoots. And on any phone, you can blend two photos into one.',
+    flipT: 'Half-folded it also works as a waist-level finder, looking down at the screen. Blending two shots is a double exposure.',
+    wrongH: 'What is still off', wrong: ['A street lamp is far brighter than a phone can record. The app tries to measure it with a third, very dark photo; when it cannot, it estimates the size of the glow. The night photos on this page use that estimate.', 'By day I could compare it with only one photo shot on real film. The real one still has stronger colours, though part of that may be the lab’s own editing.', 'Some films carry a layer that holds the glow back. I have not compared those with real night photos yet.', 'It has been tested on one phone. Others may need their own adjustment.'],
+    wrongT: 'The daytime reference is a public RAW + CineStill pair. The layer is the anti-halation layer, and the adjustment is a per-device exposure calibration.',
+    linkH: 'Look inside', link: 'Code on GitHub →',
     credit: 'Film profiles: spektrafilm by Andrea Volpato (CC BY-SA 4.0). Film names are the app’s own.',
   },
   es: {
-    title: 'ReaFilm: simular película en un teléfono · Alejololer', desc: 'Caso de estudio: una app Android que revela fotos RAW como película física, con halo, grano de nubes de tinte y copia en papel, en menos de 0,1 s de GPU.',
-    home: '/es/', other: '/reafilm/', otherL: 'EN', cmd: 'cat ./reafilm/caso-de-estudio',
+    title: 'ReaFilm: simular película en un teléfono · Alejololer', desc: 'Caso de estudio: una app de Android que revela tus fotos como lo haría un rollo, en vez de ponerles un filtro. Cómo funciona, cómo se probó y qué le falta.',
+    caps: ['Evidencia', 'Método', 'Prueba a ciegas', 'Luz', 'Películas', 'Interfaz', 'En la mano', 'Pendiente', 'Código'], stamp: 'PROTOTIPO',
     h1: 'ReaFilm', sub: '¿Y si el teléfono revelara película en vez de poner un filtro?',
-    lead: 'Empezó con un reel: un artista simulaba la película cristal por cristal, algo tan pesado que tenía que enfriar el teléfono. Quise saber cuánto de ese trabajo se alcanza a ver. La respuesta terminó siendo una app Android que toma una foto RAW y la revela como película.',
-    facts: [['plataforma', 'Android 10+, cámara con RAW'], ['motor', 'GLSL compute, el mismo en teléfono y PC'], ['velocidad', '~60 ms de GPU por foto de 12 MP'], ['estado', 'prototipo · código abierto']],
+    lead: 'Empezó con un video corto: un artista recreaba la película fotográfica grano por grano, algo tan pesado que tenía que enfriar el teléfono. Quise saber cuánto de ese trabajo se alcanza a ver. La respuesta terminó siendo una app de Android que toma una foto y la revela como si fuera de rollo.',
+    facts: [['problema', 'Los filtros copian los colores de la película, no su forma de comportarse.'], ['idea', 'Imitar lo que hace la luz dentro del rollo.'], ['resultado', 'La parte pesada toma menos de una décima de segundo por foto, en el mismo teléfono.'], ['estado', 'Un prototipo que funciona. Cualquiera puede leer su código.']],
+    factsTech: 'Android 10+, cámara con RAW. Motor en GLSL compute, el mismo en teléfono y PC: ~60 ms de GPU por foto de 12 MP.',
     seeH: 'La misma toma, dos respuestas', see: ['La foto del propio teléfono', 'ReaFilm, Tungsteno 800'],
-    seeP: 'A la izquierda, lo que hace la cámara del teléfono. A la derecha, la misma toma desde su RAW, con una película de tungsteno. El resplandor rojo es el halo: la luz atraviesa la emulsión, rebota en la base y vuelve a exponer la capa roja.',
-    howH: 'Seguir la luz, no los cristales', howP: 'Un cristal es mucho más pequeño que un píxel, así que lo que llega al ojo es su estadística. La app simula a dónde va la luz y el resto lo muestrea.',
-    how: [['Entra el RAW', 'Dos exposiciones, para que las farolas conserven su brillo real.'], ['Capas', 'La luz de la escena pasa a exposición en cada capa, con sensibilidades medidas de películas.'], ['Halo', 'Una pirámide de desenfoques reparte la luz que rebota.'], ['Grano', 'Nubes de tinte, calibradas como mide el grano una hoja técnica.'], ['Laboratorio', 'La copia se equilibra para la luz de la escena, o para la equivocada a propósito.'], ['Papel', 'El negativo se copia en papel fotográfico simulado.']],
-    testH: '¿Se nota el atajo?', testP: 'Los atajos principales se midieron contra versiones exactas. Para el grano hubo que construir también la pesada: todos los cristales, uno por uno.',
-    tests: [['12', 'rondas de una prueba a ciegas del triángulo: tres recortes, uno es distinto.'], ['9 / 12', 'la primera vez: sí distinguía el atajo. Reprobado.'], ['6 / 12', 'después de corregir cómo las nubes de tinte difuminan la imagen. No se distingue del azar (p ≈ 0,18).'], ['~1000×', 'más rápido: unos 60 ms contra más de un minuto en el mismo teléfono.']],
-    filterP: 'Contra un buen filtro igualado en tono, la simulación se pareció más a una película en 24 de 24 pares nocturnos a ciegas. Con una salvedad: el único que votó fui yo, y esas imágenes todavía salían sobreexpuestas en ambos lados.',
-    labH: 'Automático, día o noche', labP: 'Una película de tungsteno usada de día sale azul, y un laboratorio lo corrige en la copia. La app también, con la luz que midió el teléfono. Y si quieres, puedes mentirle.', labs: ['Automático', 'Día', 'Noche, a pleno día'],
-    uiH: 'Sin saber de fotografía', uiP: 'La primera interfaz hablaba como una cámara antigua: rollos, laboratorio, una palanca para pasar la foto. Ni yo, que seguí cada paso, entendía por qué había tres menús para lo mismo. Se rehízo desde cero con una sola idea: presets, y un modo personalizado para elegir cualquier película y mover los controles. Cada palabra técnica se cambió, o se explica ahí mismo.', uiAlt: 'El selector de presets: cada película con un ejemplo de día, uno de noche y una línea que dice qué hace',
-    flipH: 'Una cámara que se dobla', flipP: 'En un Galaxy Z Flip el teléfono pasa a ser parte de la cámara. A medio doblar se para en una mesa o se vuelve un visor de cintura. La pantalla de afuera le muestra a quien posa la película en vivo y la cuenta atrás, que también empieza mostrando la palma. Cerrado, toma selfies con las cámaras principales: tocas la imagen y dispara. Y en cualquier teléfono se pueden mezclar dos fotos en una sola: doble exposición.',
-    rollH: 'Ocho películas', rollP: 'Una calle de noche, ocho veces. Tres parten de datos publicados de películas reales; las otras cinco son variaciones que doblan la física.',
-    wrongH: 'Lo que todavía falla', wrong: ['Una farola brilla mucho más de lo que registra el sensor de un teléfono. La app intenta medirla con una tercera exposición, muy corta; cuando no puede, el tamaño del resplandor depende de una estimación. Las fotos de noche de esta página usan esa estimación.', 'De día solo pude compararla con un par público de RAW + CineStill. El escaneo real sigue siendo más saturado que mi versión, aunque una parte puede ser edición del laboratorio.', 'El resplandor de las películas con capa antihalo todavía no está comparado con fotos nocturnas reales.', 'Está probada en un solo teléfono. Otros quizá necesiten su propia calibración de exposición.'],
-    linkH: 'Mira por dentro', link: 'Código en GitHub →', back: '← volver al inicio',
+    seeP: 'A la izquierda, la foto que hace la cámara del teléfono. A la derecha, la misma toma revelada por la app. Mira las farolas: ese resplandor rojo no está pintado encima. Aparece porque la app imita el camino que sigue la luz dentro de la película.',
+    seeT: 'El resplandor se llama halo: la luz atraviesa la emulsión, rebota en la base y vuelve a exponer la capa roja. La foto de la derecha parte del RAW, los datos del sensor antes de que el teléfono los edite.',
+    howH: 'Seguir la luz, no los granos', howP: 'La película está hecha de cristales demasiado pequeños para verlos uno por uno. Lo que llega al ojo es el conjunto. Así que la app calcula a dónde va la luz y recrea ese conjunto, en seis pasos.',
+    how: [['La toma', 'Dos fotos con distinta exposición, para que las farolas conserven su brillo real.'], ['Las capas', 'La película tiene varias capas, y cada una es sensible a una parte de la luz. La app calcula cuánta le llega a cada una.'], ['El resplandor', 'La luz fuerte rebota dentro de la película y se derrama alrededor.'], ['El grano', 'La textura fina de la película, ajustada como la miden los fabricantes.'], ['El laboratorio', 'El color se corrige según la luz que había, o según la equivocada a propósito.'], ['El papel', 'El resultado se copia en un papel fotográfico simulado.']],
+    howT: 'Exposición por capa con sensibilidades medidas de películas, una pirámide de desenfoques para el halo y nubes de tinte muestreadas por estadística para el grano, calibradas como la granularidad de una hoja técnica.',
+    testH: '¿Se nota el atajo?', testP: 'Lo exacto es calcular todos los granos, y eso tarda más de un minuto por foto. Para saber si mi versión rápida se delataba, construí también la lenta y me puse a prueba a ciegas: tres recortes, y había que encontrar el distinto.',
+    tests: [['12', 'rondas, con tres recortes cada una.'], ['9 / 12', 'aciertos la primera vez. El atajo se notaba: reprobado.'], ['6 / 12', 'aciertos después de corregirlo. No alcanza para distinguirlo de adivinar.'], ['~1000×', 'más rápida que la versión exacta, en el mismo teléfono.']],
+    filterP: 'También la comparé con un buen filtro de color. En 24 de 24 pares de fotos nocturnas, la simulación se pareció más a una película. Con una salvedad: el único que votó fui yo, y esas imágenes todavía salían demasiado claras en ambos lados.',
+    testT: 'Prueba del triángulo, p ≈ 0,18 en la segunda vuelta. Lo que delató a la primera fue cómo las nubes de tinte difuminan la imagen. El filtro estaba igualado en tono.',
+    labH: 'Automático, día o noche', labP: 'Algunas películas están hechas para la luz cálida de las lámparas. Si las usas de día, todo sale azul, y el laboratorio lo corrige al hacer la copia. La app hace lo mismo sola. Y si te gusta el azul, puedes mentirle y decirle que era de noche.', labs: ['Automático', 'Día', 'Noche, a pleno día'],
+    labT: 'Es película de tungsteno. La copia se equilibra con la luz que midió el teléfono.',
+    rollH: 'Ocho películas', rollP: 'La misma calle de noche, ocho veces. Tres parten de películas que existen; las otras cinco son variaciones que se saltan las reglas.',
+    rollT: 'Las tres reales usan datos publicados de cada película; las demás cambian la física del modelo.',
+    uiH: 'Sin saber de fotografía', uiP: 'La primera versión hablaba como una cámara antigua: rollos, laboratorio, una palanca para pasar la foto. Ni yo, que seguí cada paso, entendía por qué había tres menús para lo mismo. Se rehízo desde cero con una sola idea: eliges un estilo y disparas. Si quieres más control, hay un modo personalizado. Y cada palabra técnica se cambió, o se explica ahí mismo.', uiAlt: 'El selector de presets: cada película con un ejemplo de día, uno de noche y una línea que dice qué hace',
+    flipH: 'Una cámara que se dobla', flipP: 'En un teléfono plegable (un Galaxy Z Flip), el propio teléfono pasa a ser parte de la cámara. A medio doblar, se para solo en una mesa. La pantalla de afuera le muestra a quien posa cómo va a quedar la foto, con una cuenta atrás que también empieza si enseñas la palma. Cerrado, toma selfies con las cámaras principales: tocas la imagen y dispara. Y en cualquier teléfono puedes mezclar dos fotos en una.',
+    flipT: 'A medio doblar también sirve de visor de cintura, mirando la pantalla desde arriba. Mezclar dos tomas es una doble exposición.',
+    wrongH: 'Lo que todavía falla', wrong: ['Una farola brilla mucho más de lo que un teléfono puede registrar. La app intenta medirla con una tercera foto, muy oscura; cuando no puede, estima el tamaño del resplandor. Las fotos de noche de esta página usan esa estimación.', 'De día solo pude compararla con una foto hecha en película de verdad. La real sigue teniendo colores más vivos, aunque una parte puede ser edición del laboratorio.', 'Algunas películas traen una capa que frena el resplandor. Esas todavía no las comparo con fotos nocturnas reales.', 'Está probada en un solo teléfono. Otros quizá necesiten su propio ajuste.'],
+    wrongT: 'La referencia de día es un par público de RAW + CineStill. La capa es la antihalo, y el ajuste es una calibración de exposición por dispositivo.',
+    linkH: 'Mira por dentro', link: 'Código en GitHub →',
     credit: 'Perfiles de película: spektrafilm, de Andrea Volpato (CC BY-SA 4.0). Los nombres de las películas son propios de la app.',
   },
 }[lang];
 const rolls = [['portra400', 'Retrato 400'], ['vision500t', 'Tungsteno 800'], ['gold200', 'Oro 200'], ['fenix200', 'Fénix 200'], ['purpura', 'Púrpura'], ['redscale', 'Redscale'], ['bn_rojo', 'B/N + rojo'], ['azul', 'Azul']];
+const { caps } = L;
 ---
-<Base lang={lang} title={L.title} description={L.desc} alt={{ en: '/reafilm/', es: '/es/reafilm/' }} article>
-  <main class="caso">
-    <header>
-      <nav class="mono"><a href={L.home}>{L.back}</a><a href={L.other} hreflang={L.otherL.toLowerCase()}>{L.otherL}</a></nav>
-      <p class="mono cmd">{L.cmd}</p>
-      <h1>{L.h1}</h1>
-      <p class="sub">{L.sub}</p>
-      <p class="lead">{L.lead}</p>
-      <dl class="term">{L.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-    </header>
-
-    <article>
-      <h2>{L.seeH}</h2>
-      <div class="two">
-        {['telefono', 'reafilm'].map((n, i) => <figure><Image src={img(n)} alt={L.see[i]} widths={[450, 900]} sizes="(max-width: 640px) 100vw, 45vw" loading="eager" /><figcaption>{L.see[i]}</figcaption></figure>)}
-        {['halo-telefono', 'halo-reafilm'].map((n, i) => <figure><Image src={img(n)} alt={`${L.see[i]}, 100 %`} widths={[600, 1200]} sizes="(max-width: 640px) 100vw, 45vw" /></figure>)}
-      </div>
-      <p class="lead">{L.seeP}</p>
-    </article>
-
-    <article>
-      <h2>{L.howH}</h2>
-      <p class="lead">{L.howP}</p>
-      <ol class="includes">{L.how.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ol>
-    </article>
-
-    <article>
-      <h2>{L.testH}</h2>
-      <p class="lead">{L.testP}</p>
-      <dl class="nums">{L.tests.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <p class="lead">{L.filterP}</p>
-    </article>
-
-    <article>
-      <h2>{L.labH}</h2>
-      <p class="lead">{L.labP}</p>
-      <div class="three">{['auto', 'dia', 'noche'].map((n, i) => <figure><Image src={img(`lab-${n}`)} alt={L.labs[i]} widths={[300, 600]} sizes="30vw" /><figcaption>{L.labs[i]}</figcaption></figure>)}</div>
-    </article>
-
-    <article>
-      <h2>{L.rollH}</h2>
-      <p class="lead">{L.rollP}</p>
-      <div class="rolls">{rolls.map(([id, n]) => <figure><Image src={img(`film-${id}`)} alt={n} widths={[240, 480]} sizes="(max-width: 640px) 45vw, 22vw" /><figcaption>{n}</figcaption></figure>)}</div>
-    </article>
-
-    <article>
-      <h2>{L.uiH}</h2>
-      <p class="lead">{L.uiP}</p>
-      <figure class="ui"><Image src={img('presets')} alt={L.uiAlt} widths={[474, 948]} sizes="(max-width: 640px) 100vw, 42rem" /></figure>
-    </article>
-
-    <article>
-      <h2>{L.flipH}</h2>
-      <p class="lead">{L.flipP}</p>
-    </article>
-
-    <article>
-      <h2>{L.wrongH}</h2>
-      <ul class="wrong">{L.wrong.map(w => <li>{w}</li>)}</ul>
-    </article>
-
-    <article>
-      <h2>{L.linkH}</h2>
-      <a class="btn" href={repo} target="_blank" rel="noopener">{L.link}</a>
-      <p class="mono">{L.credit}</p>
-    </article>
-  </main>
-</Base>
+<Caso lang={lang} id="reafilm" caps={caps} copy={L}>
+  <Cap caps={caps} i={0} title={L.seeH} tech={L.seeT}>
+    <p class="lead">{L.seeP}</p>
+    <div class="two">
+      {['telefono', 'reafilm'].map((n, i) => <figure><Image src={img(n)} alt={L.see[i]} widths={[450, 900]} sizes="(max-width: 1099px) 45vw, 33vw" /><figcaption>{L.see[i]}</figcaption></figure>)}
+      {['halo-telefono', 'halo-reafilm'].map((n, i) => <figure><Image src={img(n)} alt={`${L.see[i]}, 100 %`} widths={[600, 1200]} sizes="(max-width: 1099px) 45vw, 33vw" /></figure>)}
+    </div>
+  </Cap>
+  <Cap caps={caps} i={1} title={L.howH} tech={L.howT}>
+    <p class="lead">{L.howP}</p>
+    <ol class="pasos">{L.how.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ol>
+  </Cap>
+  <Cap caps={caps} i={2} title={L.testH} tech={L.testT}>
+    <p class="lead">{L.testP}</p>
+    <dl class="nums">{L.tests.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <p class="lead">{L.filterP}</p>
+  </Cap>
+  <Cap caps={caps} i={3} title={L.labH} tech={L.labT}>
+    <p class="lead">{L.labP}</p>
+    <div class="three">{['auto', 'dia', 'noche'].map((n, i) => <figure><Image src={img(`lab-${n}`)} alt={L.labs[i]} widths={[300, 600]} sizes="30vw" /><figcaption>{L.labs[i]}</figcaption></figure>)}</div>
+  </Cap>
+  <Cap caps={caps} i={4} title={L.rollH} tech={L.rollT}>
+    <p class="lead">{L.rollP}</p>
+    <div class="rolls">{rolls.map(([id, n]) => <figure><Image src={img(`film-${id}`)} alt={n} widths={[240, 480]} sizes="(max-width: 640px) 45vw, 18vw" /><figcaption>{n}</figcaption></figure>)}</div>
+  </Cap>
+  <Cap caps={caps} i={5} title={L.uiH}>
+    <p class="lead">{L.uiP}</p>
+    <figure class="ui"><Image src={img('presets')} alt={L.uiAlt} widths={[474, 948]} sizes="(max-width: 640px) 100vw, 42rem" /></figure>
+  </Cap>
+  <Cap caps={caps} i={6} title={L.flipH} tech={L.flipT}>
+    <p class="lead">{L.flipP}</p>
+  </Cap>
+  <Cap caps={caps} i={7} title={L.wrongH} tech={L.wrongT}>
+    <ul class="wrong">{L.wrong.map(w => <li>{w}</li>)}</ul>
+  </Cap>
+  <Cap caps={caps} i={8} title={L.linkH}>
+    <a class="btn" href={repo} target="_blank" rel="noopener">{L.link}</a>
+    <p class="mono">{L.credit}</p>
+  </Cap>
+</Caso>
 
 <style>
-  .caso { padding: 4rem var(--gutter) 8rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7rem; background: #000c }
-  header, article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem }
-  nav { display: flex; justify-content: space-between; margin-bottom: 4rem }
-  nav a { text-decoration: none; padding: .5rem 0 } nav a:hover { color: var(--hi) }
-  figure { margin: 0 } figure img { width: 100% }
-  figcaption { font: 1.25rem/1.3 var(--font-mono); color: #cfcfcf; padding-top: .4rem }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 76rem }
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 76rem }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem }
   .ui { max-width: 42rem }
-  .rolls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 76rem }
-  ol.includes { list-style: none; padding: 0; grid-template-columns: repeat(3, 1fr) } ol.includes li { background: #000d; padding: 1.25rem }
-  .nums { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 62rem }
-  .nums dt { font: 700 clamp(2rem, 4vw, 3.5rem)/1.1 var(--font-sans); letter-spacing: -.03em; color: var(--hi) }
-  .nums dd { margin: 0; color: #cfcfcf; max-width: 34ch }
-  .wrong { padding-left: 1.1rem; display: grid; gap: .75rem; max-width: 62ch; color: #cfcfcf; font-size: 1.15rem }
-  :global(.crt) { display: none }   /* the photos are the evidence here: no scanlines over them */
-  .btn { margin-bottom: 1rem }
+  .rolls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem }
+  .pasos { list-style: none; margin: 0; padding: 1px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1px; background: var(--line); counter-reset: p }
+  .pasos li { background: #000; padding: 1.1rem; counter-increment: p }
+  .pasos b { display: block; margin-bottom: .35rem; font-weight: 500; color: var(--hi) } .pasos b::before { content: counter(p) " · " / ""; font: 1.2rem var(--font-mono); color: #a8a8a8 }
+  .pasos span { color: #cfcfcf }
   @media (max-width: 640px) {
-    .caso { gap: 5rem; padding-top: 1.5rem }
-    .two { gap: .5rem } .three { gap: .5rem }
-    .rolls { grid-template-columns: 1fr 1fr } ol.includes, .nums { grid-template-columns: 1fr }
+    .three { gap: .5rem }
+    .rolls { grid-template-columns: 1fr 1fr }
   }
 </style>
