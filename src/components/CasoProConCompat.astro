@@ -1,0 +1,131 @@
+---
+// Case study: ProConCompat. Every number here comes from the project's own log (PLAN.md, CHANGELOG.md in the repo).
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../data/profile';
+import ventana from '../assets/proconcompat/ventana.webp';
+import instalador from '../assets/proconcompat/instalador.webp';
+const { lang } = Astro.props as { lang: Lang };
+const L = {
+  en: {
+    title: 'ProConCompat: a Switch Pro Controller on Windows, cable included · Alejololer', desc: 'Case study: a Windows app that turns the Nintendo Switch Pro Controller into an Xbox 360 pad, over cable and Bluetooth, without Steam Input.',
+    home: '/', other: '/es/proconcompat/', otherL: 'ES', cmd: 'cat ./proconcompat/case-study', back: '← back home',
+    h1: 'ProConCompat', sub: 'The cable should be the easy part.',
+    lead: 'I had tried everything to use my Switch Pro Controller on Windows. Over Bluetooth, plenty of tools worked. Over cable, only Steam Input did, and I did not want to depend on it. So I built the missing piece.',
+    facts: [['platform', 'Windows 10 / 11, 64-bit'], ['built with', 'C#, SDL3, ViGEmBus, HidHide'], ['connection', 'USB cable and Bluetooth'], ['status', '1.0, tested on one controller and one PC']],
+    whyH: 'Plugged in is not connected', whyP: 'Over cable the controller waits for a private greeting that does not exist over Bluetooth. Until a program sends it, the pad draws power but believes it is alone. Press a button and it goes looking for another device over the air.',
+    without: 'Without the app', withApp: 'With the app',
+    a: ['Cable in', 'Nobody greets it', 'Press A', 'It searches over Bluetooth'], b: ['Cable in', 'The app greets it', 'Press A', 'The game gets the button'],
+    whyQ: 'The app also catches a pad that is already searching: about one second later it is back on the cable.',
+    howH: 'One pad in, one pad out', howP: 'Games understand Xbox controllers, so the app hands them one. The real pad is hidden while it runs; otherwise some games see two.',
+    flow: [['Pro Controller', 'cable or Bluetooth'], ['SDL3', 'reads it'], ['ProConCompat', 'translates it'], ['ViGEmBus', 'virtual Xbox 360 pad'], ['Game', 'sees one controller']], hide: 'HidHide keeps the real one out of sight, and a small watcher gives it back even if the app is killed.',
+    numH: 'Measured, not assumed',
+    nums: [['10 / 10', 'opened and read over cable without unplugging it.'], ['1 s', 'to pull it back from a wireless search.'], ['64 / s', 'reports over cable; 67 over Bluetooth.'], ['40 min', 'of a rhythm game over Bluetooth without a drop I could feel.']],
+    numP: 'Halfway through, both triggers seemed to die five minutes into a test. The controller was fine: my own test tool only logged them once.',
+    appH: 'Open it, plug it in, play', appP: 'One window says whether the pad is connected and which button you are pressing. The installer checks which drivers are already there and adds only the missing ones.',
+    appAlt: 'The app window, in Spanish: connected by cable, ready to play, with the steps for cable, Bluetooth and Steam', insAlt: 'The installer, in Spanish: both drivers are already installed and will not be touched', appC: 'The app, connected by cable', insC: 'The installer, checking drivers',
+    wrongH: 'What is still off', wrong: ['About once a minute the signal pauses for 0.1 to 0.24 s, over cable and over Bluetooth. It is not the app, the cable or the port; it could be the pad or the laptop.', 'The 40 minutes of play were over Bluetooth. Cable passed every button, stick and rumble test, but not a long game yet.', 'It has not been installed on a PC without the drivers.', 'Some anti-cheat systems may reject virtual controllers. Check before using it online.', 'No motion controls: Xbox controllers do not have them.'],
+    credit: 'Built on SDL, ViGEmBus and HidHide. Not affiliated with Nintendo, Microsoft or Valve.',
+  },
+  es: {
+    title: 'ProConCompat: un Switch Pro Controller en Windows, también por cable · Alejololer', desc: 'Caso de estudio: una app de Windows que convierte el Nintendo Switch Pro Controller en un mando de Xbox 360, por cable y por Bluetooth, sin Steam Input.',
+    home: '/es/', other: '/proconcompat/', otherL: 'EN', cmd: 'cat ./proconcompat/caso-de-estudio', back: '← volver al inicio',
+    h1: 'ProConCompat', sub: 'El cable debería ser la parte fácil.',
+    lead: 'Había intentado de todo para usar mi Switch Pro Controller en Windows. Por Bluetooth funcionaban muchas soluciones. Por cable, solo Steam Input, y no quería depender de él. Así que hice la pieza que faltaba.',
+    facts: [['plataforma', 'Windows 10 / 11, 64 bits'], ['hecho con', 'C#, SDL3, ViGEmBus, HidHide'], ['conexión', 'cable USB y Bluetooth'], ['estado', '1.0, probada con un mando y un PC']],
+    whyH: 'Enchufado no es conectado', whyP: 'Por cable, el mando espera un saludo propio que en Bluetooth no existe. Mientras ningún programa se lo envíe, recibe corriente pero cree que está solo. Pulsas un botón y se pone a buscar otro equipo por el aire.',
+    without: 'Sin la app', withApp: 'Con la app',
+    a: ['Enchufas el cable', 'Nadie lo saluda', 'Pulsas A', 'Busca por Bluetooth'], b: ['Enchufas el cable', 'La app lo saluda', 'Pulsas A', 'El botón llega al juego'],
+    whyQ: 'La app también recupera un mando que ya está buscando: en cosa de un segundo vuelve al cable.',
+    howH: 'Entra un mando, sale otro', howP: 'Los juegos entienden los mandos de Xbox, así que la app les da uno. El real queda oculto mientras está abierta; si no, algunos juegos ven dos.',
+    flow: [['Pro Controller', 'cable o Bluetooth'], ['SDL3', 'lo lee'], ['ProConCompat', 'lo traduce'], ['ViGEmBus', 'mando de Xbox 360 virtual'], ['Juego', 've un solo mando']], hide: 'HidHide esconde el real, y un pequeño vigilante lo devuelve aunque la app se cierre a la fuerza.',
+    numH: 'Medido, no supuesto',
+    nums: [['10 / 10', 'veces se abrió y se leyó por cable sin desenchufarlo.'], ['1 s', 'para recuperarlo de una búsqueda inalámbrica.'], ['64 / s', 'informes por cable; 67 por Bluetooth.'], ['40 min', 'de un juego de ritmo por Bluetooth sin un corte que yo notara.']],
+    numP: 'A mitad de camino, los dos gatillos parecieron morir a los cinco minutos de una prueba. El mando estaba bien: mi propia herramienta de pruebas solo los anotaba una vez.',
+    appH: 'Ábrela, enchufa y juega', appP: 'Una ventana dice si el mando está conectado y qué botón estás pulsando. El instalador revisa qué drivers ya tienes y añade solo los que falten.',
+    appAlt: 'La ventana de la app: conectado por cable, listo para jugar, con los pasos para cable, Bluetooth y Steam', insAlt: 'El instalador: los dos drivers ya están instalados y no se tocan', appC: 'La app, conectada por cable', insC: 'El instalador, revisando los drivers',
+    wrongH: 'Lo que todavía falla', wrong: ['Casi una vez por minuto la señal se detiene entre 0,1 y 0,24 s, por cable y por Bluetooth. No es la app, ni el cable, ni el puerto; puede ser el mando o el portátil.', 'Los 40 minutos de juego fueron por Bluetooth. Por cable pasó todas las pruebas de botones, sticks y vibración, pero le falta una partida larga.', 'Todavía no se ha instalado en un PC que no tuviera los drivers.', 'Algunos anti-cheat pueden rechazar mandos virtuales. Infórmate antes de usarla en línea.', 'Sin controles de movimiento: los mandos de Xbox no los tienen.'],
+    credit: 'Construida sobre SDL, ViGEmBus y HidHide. Sin relación con Nintendo, Microsoft ni Valve.',
+  },
+}[lang];
+---
+<Base lang={lang} title={L.title} description={L.desc} alt={{ en: '/proconcompat/', es: '/es/proconcompat/' }} article>
+  <main class="caso">
+    <header>
+      <nav class="mono"><a href={L.home}>{L.back}</a><a href={L.other} hreflang={L.otherL.toLowerCase()}>{L.otherL}</a></nav>
+      <p class="mono cmd">{L.cmd}</p>
+      <h1>{L.h1}</h1>
+      <p class="sub">{L.sub}</p>
+      <p class="lead">{L.lead}</p>
+      <dl class="term">{L.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </header>
+
+    <article>
+      <h2>{L.whyH}</h2>
+      <p class="lead">{L.whyP}</p>
+      <div class="carriles">
+        {[[L.without, L.a, 'mal'], [L.withApp, L.b, 'bien']].map(([t, pasos, c]) => <div><h3>{t}</h3><ol class={`flujo ${c}`}>{(pasos as string[]).map(p => <li><b>{p}</b></li>)}</ol></div>)}
+      </div>
+      <p class="lead">{L.whyQ}</p>
+    </article>
+
+    <article>
+      <h2>{L.howH}</h2>
+      <p class="lead">{L.howP}</p>
+      <ol class="flujo cadena">{L.flow.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ol>
+      <p class="lead">{L.hide}</p>
+    </article>
+
+    <article>
+      <h2>{L.numH}</h2>
+      <dl class="nums">{L.nums.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p class="lead">{L.numP}</p>
+    </article>
+
+    <article>
+      <h2>{L.appH}</h2>
+      <p class="lead">{L.appP}</p>
+      <div class="two">
+        <figure><Image src={ventana} alt={L.appAlt} widths={[585, 1171]} sizes="(max-width: 640px) 100vw, 38rem" /><figcaption>{L.appC}</figcaption></figure>
+        <figure><Image src={instalador} alt={L.insAlt} widths={[636, 1272]} sizes="(max-width: 640px) 100vw, 38rem" /><figcaption>{L.insC}</figcaption></figure>
+      </div>
+    </article>
+
+    <article>
+      <h2>{L.wrongH}</h2>
+      <ul class="wrong">{L.wrong.map(w => <li>{w}</li>)}</ul>
+      <p class="mono">{L.credit}</p>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .caso { padding: 4rem var(--gutter) 8rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7rem; background: #000c }
+  header, article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem }
+  nav { display: flex; justify-content: space-between; margin-bottom: 4rem }
+  nav a { text-decoration: none; padding: .5rem 0 } nav a:hover { color: var(--hi) }
+  h1 { font-size: clamp(2.25rem, 9vw, 11rem) }
+  figure { margin: 0 } figure img { width: 100%; height: auto; border: 1px solid var(--line) }
+  figcaption { font: 1.25rem/1.3 var(--font-mono); color: #cfcfcf; padding-top: .4rem }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; max-width: 76rem }
+  /* diagrams: boxes joined by arrows, a row on desktop and a column on phones */
+  .carriles { display: grid; gap: 2rem } .carriles > div { display: grid; gap: .75rem }
+  .flujo { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.5rem; max-width: 76rem }
+  .flujo li { position: relative; border: 1px solid var(--line); background: #000d; padding: 1rem; display: grid; align-content: center; gap: .25rem; min-height: 5rem }
+  .flujo b { font-weight: 500; color: var(--hi) } .flujo span { color: #bbb; font-size: .95rem }
+  .flujo li + li::before { content: "→" / ""; position: absolute; left: -2.5rem; width: 2.5rem; top: 50%; translate: 0 -50%; text-align: center; color: #cfcfcf }
+  .mal li:last-child { border: 2px dashed var(--dim) }
+  .bien li:last-child, .cadena li:nth-child(3) { background: var(--hi) }
+  .bien li:last-child b, .cadena li:nth-child(3) b { color: #000 } .cadena li:nth-child(3) span { color: #333 }
+  .nums { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 62rem }
+  .nums dt { font: 700 clamp(2rem, 4vw, 3.5rem)/1.1 var(--font-sans); letter-spacing: -.03em; color: var(--hi) }
+  .nums dd { margin: 0; color: #cfcfcf; max-width: 34ch }
+  .wrong { padding-left: 1.1rem; display: grid; gap: .75rem; max-width: 62ch; color: #cfcfcf; font-size: 1.15rem }
+  :global(.crt) { display: none }   /* screenshots with small text: no scanlines over them */
+  @media (max-width: 640px) {
+    .caso { gap: 5rem; padding-top: 1.5rem }
+    .two, .nums { grid-template-columns: 1fr }
+    .flujo { grid-auto-flow: row; gap: 2rem } .flujo li { min-height: 0 }
+    .flujo li + li::before { content: "↓" / ""; left: 0; width: 100%; top: -1rem }
+  }
+</style>

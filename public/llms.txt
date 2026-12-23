@@ -18,6 +18,7 @@ What drives him: finding the friction people have learned to live with and repla
 
 ## Open source
 - [ReaFilm](https://alejololer.is-a.dev/reafilm/): Android app that develops RAW photos as physical film (halation, dye-cloud grain, paper print) in about 60 ms of GPU time. Case study and [code](https://github.com/Alejololer/ReaFilm).
+- [ProConCompat](https://alejololer.is-a.dev/proconcompat/): Windows app that turns the Nintendo Switch Pro Controller into an Xbox 360 pad, over USB cable and Bluetooth, without Steam Input. Case study; the code is not public yet.
 - [usdx-autochart](https://github.com/Alejololer/usdx-autochart): generates UltraStar Deluxe karaoke charts from audio.
 - [shop-base](https://github.com/Alejololer/shop-base): reusable storefront + CMS template (Astro, Neon, WhatsApp checkout).
 - [TripTikBot](https://github.com/Alejololer/TripTikBot): AI agent for finding travel experiences.
