@@ -1,30 +1,4 @@
-/* The home page (Tablero.astro): the wall of cameras and its ransom-note logo. */
-
-/* --- ransom-note letters (Cut.astro): monochrome tiles, one "magazine" per font --- */
-.cut { display: flex; flex-wrap: wrap; gap: .14em .4em; line-height: 1; padding: .08em 0 }
-.cut .w { display: flex; gap: .05em }
-.cut b[data-ch]::before { content: attr(data-ch) }
-.cut b { display: grid; place-items: center; min-width: .74em; padding: .05em .1em .08em; font: 700 1em/1 var(--font-sans); letter-spacing: 0; text-transform: uppercase;
-  background: var(--hi); color: #000; rotate: var(--r); translate: 0 var(--y); box-shadow: .04em .05em 0 #0009 }
-.cut .c1 { background: #000; color: var(--hi); outline: 2px solid var(--hi); outline-offset: -2px }
-.cut .c2 { background: #9a9a9a }
-.cut .f1 { font-family: var(--font-mono); font-weight: 400; font-size: 1.12em }
-.cut .f2 { font-family: Georgia, 'Times New Roman', serif; font-style: italic; text-transform: none }
-.cut .f3 { font-family: 'Courier New', monospace }
-.cut .f4 { font-family: Impact, 'Arial Black', sans-serif; font-weight: 400 }
-/* hover: one short glitch (no loop). click (.zap, set by Cut.astro): a harder one while the tile is re-cut */
-.cut b:hover { animation: tile-g .3s steps(1) }
-.cut b.zap { animation: tile-z .45s steps(1) }
-@keyframes tile-g {
-  0% { translate: -.06em var(--y); filter: invert(1) }
-  33% { translate: .05em var(--y); clip-path: inset(0 0 45% 0) }
-  66% { translate: -.02em var(--y); clip-path: inset(50% 0 0 0) } }
-@keyframes tile-z {
-  0% { filter: invert(1); scale: 1.15 }
-  20% { clip-path: inset(0 0 60% 0); translate: .1em var(--y) }
-  40% { clip-path: inset(55% 0 0 0); translate: -.1em var(--y) }
-  60% { filter: invert(1) }
-  80% { rotate: 0deg } }
+/* The home page (Tablero.astro): the wall of cameras. */
 
 /* ============ A · tablero: a wall of monitors. Each camera is a win95 window: drag, resize, blow up ============ */
 .board { --g: clamp(12px, 1.6vw, 2rem); line-height: 1.35; position: relative; z-index: 1; display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); padding: 2.75rem var(--g) 2.25rem }
@@ -82,10 +56,19 @@
 .row small { grid-column: 2; font-size: .95rem; color: #ccc }
 .row .tall { display: none; font-family: var(--font-mono); font-size: 1.15rem; color: #a8a8a8 }   /* the brand lines: only where the screen has the room */
 @media (max-width: 1199px), (max-height: 799px) { .row .tall { display: block } }
+/* the projects: as many columns as the camera's own width allows (browser size, or the visitor resizing it), so all of them show.
+   The ones with a case study come first, framed, across the whole width */
+#lab .list { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--col, 17rem)), 1fr)); column-gap: .5rem }
+.row.case { grid-column: 1 / -1; display: flex; flex-wrap: wrap; margin-bottom: .4rem; padding: .4rem .5rem; border: 2px solid var(--hi); background: #000 }
+.row.case::after { content: none }
+.row.case b { flex: 1 0 auto; font-weight: 700; font-size: 1.25rem }
+.row.case .tall { flex-basis: 100% }
+.badge { padding: 0 .4rem; background: var(--hi); color: #000; font: 1.1rem var(--font-mono); white-space: nowrap }
 .list.chips { display: flex; flex-wrap: wrap; gap: .4rem }
 .chip { all: unset; padding: .05rem .5rem; border: 1px solid var(--line); font: 1.1rem var(--font-mono); color: var(--hi) }
 :is(.row, .chip):is(:hover, :focus-visible), .max :is(.row, .chip).sel { background: var(--hi); color: #000; outline: none }
 .row:is(:hover, :focus-visible) *, .row:is(:hover, :focus-visible)::after, .max .row.sel *, .max .row.sel::after { color: #000 }
+.row.case:is(:hover, :focus-visible) .badge, .max .row.case.sel .badge { background: #000; color: var(--hi) }
 .board .term { padding: 0; border: 0; background: none; font-size: 1.2rem; line-height: 1.2 }
 .board .term.stack div + div { margin-top: .4rem }
 .board .links { font-size: 1.15rem; gap: .4rem 1.1rem }
@@ -100,7 +83,10 @@
 .feed .shot { border: 2px solid var(--hi); aspect-ratio: 16 / 9; overflow: hidden }
 .feed .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top }
 .feed .open { justify-self: start; font: 1.25rem var(--font-mono); text-decoration: none }
-.feed .open:hover { background: var(--hi); color: #000 }
+#lab .shot img { object-position: 50% 10% }
+.feed .open.main { padding: .15rem .7rem; border: 2px solid var(--hi) }
+.feed .open:hover, .feed .open.main { background: var(--hi); color: #000 }
+.feed .open.main:hover { background: #000; color: var(--hi) }
 .feed h3 .cut, .more h3 .cut { display: none }   /* the ransom-note page: phones only (below) */
 
 html:has(.pane.max) { overflow: hidden }
@@ -130,6 +116,14 @@ html:has(.pane.max) { overflow: hidden }
   .pane:hover, .pane:focus, .pane:focus-within { box-shadow: 5px 5px 0 var(--hi) }
   /* on the wall: names only. Roles, answers and descriptions wait in the big window */
   .pane:not(.max) .row.n small { display: none }
+  .max .row.case b { flex-basis: calc(100% - 5ch) }   /* a narrow list: the badge always takes its own line, under the name */
+  .max .row.case .badge { margin-left: calc(2.5ch + .4rem) }
+  #lab:not(.max) .list { --col: 8.5rem }
+  #lab:not(.max) .row .k, #lab:not(.max) .row::after { display: none }
+  #lab:not(.max) .row:not(.case) { grid-template-columns: minmax(0, 1fr) }
+  #lab:not(.max) .row:not(.case) b { font: 1.2rem/1.2 var(--font-mono) }
+  #lab:not(.max) .row.case { column-gap: .4rem }
+  #lab:not(.max) .row.case b { font-size: 1.1rem }
   .pane:not(.max) .term.stack { display: flex; flex-wrap: wrap; gap: .25rem 1rem }
   .pane:not(.max) .term.stack div { margin: 0 }
   .pane:not(.max) .term.stack dd { display: none }
@@ -218,7 +212,7 @@ html:has(.pane.max) { overflow: hidden }
   .map button:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px }
 }
 
-@media (prefers-reduced-motion: reduce) { .pane.swap .feed article.sel, .cut b:hover, .cut b.zap { animation: none } }
+@media (prefers-reduced-motion: reduce) { .pane.swap .feed article.sel { animation: none } }
 
 /* ============ tablero extras ============ */
 /* first deal: the cameras stay dark until the script has placed them (1.2s fallback if it never runs), then switch on one by one */

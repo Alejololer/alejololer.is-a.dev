@@ -1,0 +1,226 @@
+---
+// The frame every case study shares, in the home's language: the top bar, a cover (cut-out title, tape, stamp), the chapters as
+// windows (Cap.astro) and a way on to the next case. The window being read is the active one (white bar, as in win95); the index
+// follows it: a column on wide screens, a label that unfolds on phones (the home's map).
+// To add a case: a page that uses this, and an item with `page` in profile.ts (its number and the "next case" come from there).
+import Base from '../layouts/Base.astro';
+import Cut from './Cut.astro';
+import { t, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang; id: string; caps: string[];
+  copy: { title: string; desc: string; h1: string; sub: string; lead: string; facts: string[][]; factsTech: string; stamp: string };
+}
+const { lang, id, caps, copy: L } = Astro.props;
+const u = {
+  en: { back: '← projects', kind: 'Case study', min: 'min read', caps: 'chapters', index: 'Index', facts: 'In short', tech: 'In tech terms', next: 'Next case', friction: 'friction', all: 'all the projects' },
+  es: { back: '← proyectos', kind: 'Caso de estudio', min: 'min de lectura', caps: 'capítulos', index: 'Índice', facts: 'En corto', tech: 'En técnico', next: 'Siguiente caso', friction: 'fricción', all: 'todos los proyectos' },
+}[lang];
+const paths = { en: `/${id}/`, es: `/es/${id}/` };
+const home = lang === 'es' ? '/es/' : '/', other = lang === 'es' ? 'en' : 'es';
+const cases = t[lang].lab.items.filter(l => 'page' in l);
+const at = cases.findIndex(l => l.page === paths[lang]);
+const next = cases[(at + 1) % cases.length];
+// ponytail: counts every string of the page's copy (alt texts too); close enough for a "4 min read"
+const min = Math.max(1, Math.round(JSON.stringify(L).split(/\s+/).length / 200));
+---
+<Base lang={lang} title={L.title} description={L.desc} alt={paths} article>
+  <nav class="tmux" aria-label={u.kind}>
+    <a class="session" href={home}>
+      <svg class="logo" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><circle r="1.08" fill="none" stroke="currentColor" stroke-width=".16" /><path fill="currentColor" transform="scale(.66)" d="M-.75-1H-.35L.8 1H.4L-.037.24-.45 1H-.85L-.2325-.1Z" /></svg>alejololer
+    </a>
+    <a href={`${home}#lab`}>{u.back}</a>
+    <a class="lang" href={paths[other]} hreflang={other} lang={other}>{t[lang].nav.other}<span class="sr-only"> · {t[lang].nav.otherLabel}</span></a>
+  </nav>
+
+  <main class="caso">
+    <header class="portada">
+      <p class="mono">{u.kind} 0{at + 1} · {min} {u.min} · {caps.length} {u.caps}</p>
+      <h1 style={`--len:${L.h1.length}`}><span class="sr-only">{L.h1}</span><Cut deco text={L.h1} /></h1>
+      <p class="cinta">{L.sub}</p>
+      <p class="lead">{L.lead}</p>
+      <div class="ficha">
+        <div class="bar"><span>{u.facts}</span></div>
+        <dl>{L.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <p class="tecnico"><b>{u.tech}</b> {L.factsTech}</p>
+        <p class="sello">{L.stamp}</p>
+      </div>
+    </header>
+
+    <nav class="indice" aria-label={u.index}>
+      <button type="button" class="ahora" aria-expanded="false" aria-controls="indice">{u.index}</button>
+      <p class="bar" aria-hidden="true">{u.index}</p>
+      <ol id="indice">{caps.map((c, i) => <li><a href={`#cap-${i + 1}`}><span>0{i + 1}</span> {c}</a></li>)}</ol>
+    </nav>
+
+    <div class="caps">
+      <slot />
+      <footer class="sigue">
+        {next.page !== paths[lang] && <a class="proximo" href={next.page}>
+          <span class="mono">{u.next}</span>
+          <span class="sr-only">{next.name}</span><Cut deco text={next.name} />
+          <span class="mono">{u.friction}: {next.friction}</span>
+        </a>}
+        <a class="mono" href={`${home}#lab`}>← {u.all}</a>
+      </footer>
+    </div>
+  </main>
+</Base>
+
+<script>
+  const caps = [...document.querySelectorAll<HTMLElement>('.cap')], links = [...document.querySelectorAll<HTMLAnchorElement>('.indice a')];
+  const nav = document.querySelector<HTMLElement>('.indice')!, label = nav.querySelector<HTMLButtonElement>('.ahora')!;
+  const fold = (open: boolean) => { nav.classList.toggle('open', open); label.setAttribute('aria-expanded', String(open)); };
+  // the chapter being read is the last one whose top has passed the upper part of the screen (the very last one, at the end of the page)
+  const index = label.textContent;
+  let cur = -1;
+  function read() {
+    let i = -1;
+    caps.forEach((c, k) => { if (c.getBoundingClientRect().top < innerHeight * .35) i = k; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = caps.length - 1;
+    if (i === cur) return;
+    caps[cur]?.classList.remove('activa'); links[cur]?.removeAttribute('aria-current');
+    caps[i]?.classList.add('activa'); links[i]?.setAttribute('aria-current', 'true');
+    label.textContent = links[i]?.textContent ?? index;   // on the cover: just "index"
+    cur = i;
+  }
+
+  // the 3D figure goes where the page leaves room: the biggest empty square on screen, found by trying a grid of points against
+  // everything that would cover it. It is handed to the scene as a pin (scene.ts, 'hero:pin'), which glides there.
+  // The index always leaves room on the left, so the right side counts for more (LEAN): the figure crosses over whenever a
+  // window is narrow enough. It stays put until somewhere else is clearly better, so it never dithers between two spots.
+  const solid = [...document.querySelectorAll<HTMLElement>('.tmux, .portada > *, .indice, .cap, .sigue > *')];
+  const LEAN = 1.35, KEEP = .8, MIN = 90, MAX = 420;
+  let spot: number[] | null = null;   // [x, y, side] in CSS px
+  function roam() {
+    const W = document.documentElement.clientWidth, H = innerHeight;
+    const boxes = solid.map(e => e.getBoundingClientRect()).filter(b => b.width && b.bottom > 0 && b.top < H);
+    const side = (x: number, y: number) => 2 * boxes.reduce((d, b) => Math.min(d, Math.max(b.left - x, x - b.right, b.top - y, y - b.bottom)), Math.min(x, W - x, y, H - y, MAX / 2));
+    const worth = (x: number, s: number) => s * (x > W / 2 ? LEAN : 1);
+    let best = [0, 0, 0];
+    for (let i = 1; i < 36; i++) for (let k = 1; k < 24; k++) {
+      const x = W * i / 36, y = H * k / 24, d = side(x, y);
+      if (worth(x, d) > worth(best[0], best[2])) best = [x, y, d];
+    }
+    if (spot) {
+      const d = side(spot[0], spot[1]);
+      if (d >= MIN && worth(spot[0], d) >= KEEP * worth(best[0], best[2])) best = [spot[0], spot[1], d];
+    }
+    const to = best[2] >= MIN ? best.map(Math.round) : null;   // no room anywhere (a phone full of text): it drifts behind the page
+    if (String(to) === String(spot)) return;
+    spot = to;
+    if (to) document.documentElement.dataset.heroPin = to.join(); else delete document.documentElement.dataset.heroPin;
+    dispatchEvent(new CustomEvent('hero:pin', { detail: to }));
+  }
+  // the search is the expensive part, and the figure takes ~0.5s to glide anyway: ten looks a second are plenty
+  let queued = false, looking = 0;
+  const update = () => {
+    if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; read(); }); }
+    looking ||= window.setTimeout(() => { looking = 0; roam(); }, 100);
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  read(); roam();
+  // and each one tunes in through a moment of static the first time it is seen, like the cameras
+  const seen = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.add('on'); }
+  }, { rootMargin: '0px 0px -15% 0px' });
+  for (const c of caps) seen.observe(c);
+  document.addEventListener('click', e => {
+    const el = e.target as Element;
+    fold(!!el.closest('.ahora') && !nav.classList.contains('open'));
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') fold(false); });
+</script>
+
+<style is:global>
+  html:has(.caso) { scroll-padding-top: 3rem }
+  @media (prefers-reduced-motion: no-preference) { html:has(.caso) { scroll-behavior: smooth } }
+  html:has(.caso) .crt { display: none }   /* photos and screenshots are the evidence here: no scanlines over them, only on the bars */
+  html:has(.caso) .tmux .lang { margin-left: auto }
+
+  .caso { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 5rem var(--gutter) 6rem; line-height: 1.55 }
+  .caso .bar { background: var(--hi) repeating-linear-gradient(#0000 0 2px, #00000030 2px 3px); }
+  .caso .mono { letter-spacing: .04em; color: #a8a8a8 }
+
+  /* cover */
+  .portada { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; justify-items: start }
+  .portada h1 { font-size: min(7rem, calc(84vw / var(--len))); letter-spacing: 0; margin-bottom: .25rem }
+  .cinta { rotate: -1.2deg; padding: .25rem .7rem; background: var(--fg); color: #000; font: 1.5rem/1.2 var(--font-mono); box-shadow: 3px 3px 0 #0008 }
+  .caso .lead { font-size: 1.25rem; color: #d8d8d8; max-width: 60ch }
+  .ficha { position: relative; width: 100%; max-width: 46rem; margin-top: .75rem; border: 1px solid var(--line); background: #000d; box-shadow: 5px 5px 0 #ffffff26 }
+  .ficha dl { display: grid; gap: .6rem; padding: 1.1rem 1.1rem .4rem }
+  .ficha dl div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem; align-items: baseline }
+  .ficha dt { font: 1.25rem var(--font-mono); color: #a8a8a8 } .ficha dd { margin: 0; color: var(--hi) }
+  .ficha .tecnico { margin: .6rem 1.1rem 1.4rem }
+  .sello { position: absolute; right: -.5rem; bottom: -1.1rem; padding: .1rem .6rem; border: 3px double var(--hi); background: #000; rotate: -6deg; font: 1.5rem var(--font-mono); color: var(--hi) }
+
+  /* the small print: what a developer would ask, out of the way of the story */
+  .tecnico { border-left: 2px solid var(--dim); padding-left: .8rem; max-width: 68ch; font: 1.15rem/1.35 var(--font-mono); color: #a8a8a8 }
+  .tecnico b { display: inline-block; margin-right: .35rem; padding: 0 .4rem; background: #3a3a3a; color: var(--hi); font-weight: 400 }
+
+  /* chapters: idle windows have a grey bar, the one being read a white one */
+  .caps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8rem }   /* room for the 3D figure to show between two windows */
+  .cap { display: block; min-height: 0; padding: 0; position: relative; border: 1px solid var(--line); background: #000e; box-shadow: 5px 5px 0 #ffffff26 }
+  .cap .bar { background-color: var(--dim) }
+  .cap.activa { border-color: var(--hi); box-shadow: 5px 5px 0 var(--hi) } .cap.activa .bar { background-color: var(--hi) }
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem) }
+  .cap h2 { font-size: clamp(1.9rem, 3.6vw, 3.4rem); max-width: 20ch; text-wrap: balance }
+  .cap.on::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--noise); opacity: 0; animation: hiss .55s ease-out, snow1 .18s steps(3) 4 }
+
+  /* what goes inside: photos with their caption on tape, figures, lists */
+  .caso figure { margin: 0; min-width: 0 } .caso figure img { width: 100%; border: 1px solid var(--line) }
+  .caso figcaption { position: relative; width: fit-content; max-width: 96%; margin: -.8rem 0 0 .5rem; rotate: -1.2deg; padding: .1rem .5rem; background: var(--fg); color: #000; font: 1.15rem/1.2 var(--font-mono) }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start }
+  .nums { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 54rem }
+  .nums dt { font: 700 clamp(2rem, 4vw, 3.5rem)/1.1 var(--font-sans); letter-spacing: -.03em; color: var(--hi) }
+  .nums dd { margin: 0; color: #d8d8d8; max-width: 34ch }
+  .wrong { list-style: none; padding: 0; display: grid; gap: .9rem; max-width: 62ch; color: #d8d8d8; font-size: 1.1rem }
+  .wrong li { display: grid; grid-template-columns: 2.4ch minmax(0, 1fr); gap: .5rem } .wrong li::before { content: "[ ]" / ""; font: 1.2rem/1.4 var(--font-mono); white-space: nowrap; color: #a8a8a8 }
+
+  /* the end of a case points at the next one */
+  .sigue { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 1.5rem; padding: 0 0 2rem; font: inherit }
+  .proximo { display: grid; gap: .8rem; width: 100%; padding: 1.5rem clamp(1rem, 3vw, 2.5rem); border: 2px solid var(--hi); background: #000; text-decoration: none; box-shadow: 5px 5px 0 #ffffff26 }
+  /* a chapter of plain text does not need the whole width: what it leaves on the right is where the 3D figure goes */
+  .cap:not(:has(.two, .three, .rolls, .pasos, .flujo, .ui)), .proximo { max-width: 44rem }
+  .proximo .cut { font-size: clamp(1.4rem, 5vw, 3.2rem) }
+  .proximo:is(:hover, :focus-visible) { box-shadow: 8px 8px 0 var(--hi) }
+  .sigue > .mono:hover { color: var(--hi) }
+
+  /* index */
+  .indice ol { list-style: none; padding: .3rem 0; margin: 0 }
+  .indice li a { display: block; padding: .3rem .6rem; text-decoration: none; font: 1.2rem/1.2 var(--font-mono); color: #cfcfcf }
+  .indice li span { color: var(--dim) }
+  .indice li a:is(:hover, :focus-visible, [aria-current]) { background: var(--hi); color: #000 } .indice li a:is(:hover, :focus-visible, [aria-current]) span { color: #000 }
+  @media (min-width: 1100px) {
+    .caso { grid-template-columns: 14rem minmax(0, 1fr); gap: 4rem 3rem }
+    /* the story on the left, the short version on the right: the whole case fits the first screen */
+    .portada { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 4rem }
+    .portada > :is(.mono, h1, .cinta) { grid-column: 1 / -1 }
+    .portada .lead { font-size: 1.35rem }
+    .ficha { margin-top: .4rem }
+    .portada h1 { font-size: min(8rem, calc(68vw / var(--len))) }
+    .indice { position: sticky; top: 3rem; align-self: start; border: 1px solid var(--line); background: #000d }
+    .indice .ahora { display: none }
+    .caps { max-width: 72rem; gap: 3.5rem }
+  }
+  @media (max-width: 1099px) {
+    .indice { position: fixed; z-index: 3; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 80vw; background: #000e; border: 1px solid var(--hi); box-shadow: 4px 4px 0 #ffffff40 }
+    .indice .bar { display: none }
+    .indice .ahora { all: unset; box-sizing: border-box; width: 100%; min-height: 40px; padding: .5rem .7rem; font: 1.15rem var(--font-mono); color: var(--hi) }
+    .indice .ahora::after { content: " ▴" / "" } .indice.open .ahora::after { content: " ▾" / "" }
+    .indice .ahora:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px }
+    .indice:not(.open) ol { display: none }
+    .indice.open { width: 16rem }
+    .indice li a { padding: .7rem }
+  }
+  @media (max-width: 640px) {
+    .caso { padding: 3.5rem 1rem 6rem }
+    .caso .lead { font-size: 1.12rem }
+    .ficha dl div { grid-template-columns: minmax(0, 1fr) }
+    .nums { grid-template-columns: minmax(0, 1fr) }
+    .two { gap: .5rem }
+    .caso figcaption { margin-left: .2rem; padding: .1rem .35rem; font-size: 1rem }
+  }
+  @media (prefers-reduced-motion: reduce) { .cap.on::after { animation: none } }
+</style>

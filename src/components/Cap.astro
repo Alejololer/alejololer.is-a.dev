@@ -1,0 +1,17 @@
+---
+// One chapter of a case study: a window like the home's cameras. `caps` = the case's chapter names, `i` = which one this is.
+// The bar says the short name (the same one the index uses); `title` is the chapter's real heading.
+// The story is written for someone who does not code (recruiters first). `tech` is the small print for those who do:
+// the jargon goes there and never in the story.
+interface Props { caps: string[]; i: number; title: string; tech?: string }
+const { caps, i, title, tech } = Astro.props;
+const label = Astro.currentLocale === 'es' ? 'En técnico' : 'In tech terms';
+---
+<section class="cap" id={`cap-${i + 1}`} aria-labelledby={`cap-${i + 1}-t`}>
+  <div class="bar"><span>0{i + 1} · {caps[i]}</span><span aria-hidden="true">{i + 1}/{caps.length}</span></div>
+  <div class="cuerpo">
+    <h2 id={`cap-${i + 1}-t`}>{title}</h2>
+    <slot />
+    {tech && <p class="tecnico"><b>{label}</b> {tech}</p>}
+  </div>
+</section>
