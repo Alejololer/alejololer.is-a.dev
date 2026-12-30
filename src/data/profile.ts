@@ -30,13 +30,13 @@ export const t = {
   en: {
     meta: {
       title: 'Alejololer · Carlos Alejandro Alemán, Software Engineer',
-      description: 'Software Engineer in Quito, Ecuador. Normal doesn\'t mean it has to be that way: production web products with Django, Next.js, Astro and LLMs.',
+      description: 'Software Engineer in Quito, Ecuador. Normal doesn\'t mean it has to stay that way: production web products with Django, Next.js, Astro and LLMs.',
     },
     nav: {
       other: 'ES', otherHref: '/es/', otherLabel: 'Leer en español', label: 'Sections',
       prev: 'Previous section', next: 'Next section', list: 'All sections',
     },
-    hero: { lines: ['Normal', "doesn't mean", 'it has to be', 'that way.'], punch: 'that', scroll: "scroll ↓ (it's worth it)" },
+    hero: { lines: ['Normal', "doesn't mean", 'it has to stay', 'that way.'], punch: 'stay', scroll: "scroll ↓ (it's worth it)" },
     about: {
       title: 'I go looking for the friction people stopped noticing, and make it simple.',
       sub: 'Days into hours. Mostly with LLMs.',
@@ -132,13 +132,13 @@ export const t = {
   es: {
     meta: {
       title: 'Alejololer · Carlos Alejandro Alemán, ingeniero de software',
-      description: 'Ingeniero de software en Quito, Ecuador. Que sea normal no quiere decir que tenga que ser así: productos web con Django, Next.js, Astro y LLMs, y sitios para negocios locales con SEO, GEO y AEO.',
+      description: 'Ingeniero de software en Quito, Ecuador. Que sea normal no quiere decir que tenga que seguir así: productos web con Django, Next.js, Astro y LLMs, y sitios para negocios locales con SEO, GEO y AEO.',
     },
     nav: {
       other: 'EN', otherHref: '/', otherLabel: 'Read in English', label: 'Secciones',
       prev: 'Sección anterior', next: 'Sección siguiente', list: 'Todas las secciones',
     },
-    hero: { cmd: 'whoami', lines: ['Que sea normal', 'no quiere decir', 'que tenga', 'que ser así.'], punch: 'así', scroll: 'scroll ↓ (vale la pena)' },
+    hero: { cmd: 'whoami', lines: ['Que sea normal', 'no quiere decir', 'que tenga', 'que seguir así.'], punch: 'seguir', scroll: 'scroll ↓ (vale la pena)' },
     about: {
       title: 'Encuentro las fricciones que la gente ya aprendió a ignorar y las convierto en soluciones simples.',
       sub: 'Convierto días en horas. Casi siempre con LLMs.',
