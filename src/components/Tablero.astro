@@ -16,6 +16,7 @@ import { ui } from '../data/tablero';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const [punchA, punchB] = t[lang].hero.lines.join(' ').split(t[lang].hero.punch);   // the tagline, cut around the word it stresses
 const c = t[lang], u = ui[lang], { names, afk } = u;
 const ext = { target: '_blank', rel: 'noopener' };
 // each camera's [left, top, width, height?] in % of the wall. Left/top are only the no-JS fallback: on load the script deals one of its walls (deal()).
@@ -48,7 +49,7 @@ const year = (when: string) => when.split(' — ')[0].split(' ').pop();
       <Cam u={u} i={0} slug={slugs[0]} heading={headings[0]} at={at[0]} title={names[0]} class="who">
         <div class="id">
           <h1 data-cursor="[ ? ]"><span class="sr-only">{person.handle} · {person.short}, {u.role}</span><Cut silent text="Alejo" /><Cut silent text="loler" /></h1>
-          <p class="sub">{c.hero.lines.join(' ')}</p>
+          <p class="sub">{punchA}<em>{c.hero.punch}</em>{punchB}</p>
           <p>{person.short} · {c.about.term[1][1]} · {c.about.term[3][1]}</p>
           <button type="button" class="more-btn" data-max data-cursor={u.cView}>{u.about}</button>
           <p class="mono tip">{u.tip}</p>

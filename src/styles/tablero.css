@@ -34,6 +34,7 @@
 @keyframes scan-out { to { opacity: 0 } }
 .board h1 { font-size: clamp(2.3rem, 4.3vw, 6rem); letter-spacing: 0; width: fit-content }
 .board .mono, .board .sub { font-size: 1.2rem }
+.board .sub em { padding: 0 .2em; background: var(--hi); color: #000; font-style: normal }
 .who .id { display: grid; gap: .5rem; align-content: start }
 .who p { font-size: 1rem; color: #cfcfcf }
 .more-btn { justify-self: start; border: 1px solid var(--line); padding: .05rem .5rem; font: 1.1rem var(--font-mono); color: var(--hi) }
