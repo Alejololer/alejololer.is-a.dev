@@ -57,7 +57,7 @@ export const t = {
           "Helped bring formal architecture design and clear product ownership into the team's development process.",
           'Built LLM features on the OpenAI API (Django, Next.js), extracting structured data from client documents and cutting drafting from days to hours; piloted with 2 clients.',
           'Stabilized failing Azure dev/test environments (env variables, logging), unblocking QA and team builds.',
-          'Trained the incoming intern through structured shadowing and handed off the onboarding platforms.',
+          'After moving up to engineer, trained the next intern and handed off the onboarding platforms.',
         ] },
         { when: 'May 2025 — Oct 2025', role: 'Tech HR Intern', org: 'Upstart 13', hook: 'Built and owned the internal HR site: a custom WordPress + Moodle plugin with one login.', details: [
           'Built and owned the internal HR site, a WordPress and Moodle plugin for new-hire onboarding.',
@@ -159,7 +159,7 @@ export const t = {
           'Ayudé a que el equipo empezara a diseñar la arquitectura antes de programar y a que cada parte del producto tuviera un responsable claro.',
           'Hice funciones con la API de OpenAI (Django, Next.js) que sacan datos estructurados de documentos de clientes. Lo que antes eran días de redacción pasó a ser cuestión de horas, y se probó con 2 clientes.',
           'Puse a funcionar de nuevo los entornos de desarrollo y pruebas en Azure, que tenían las variables de entorno desconectadas y ningún log, y QA y el equipo pudieron volver a trabajar.',
-          'Formé a la persona que tomó mi lugar en la pasantía, trabajando lado a lado, y le dejé las plataformas de onboarding.',
+          'Al pasar a ingeniero, formé a la siguiente persona en la pasantía y le entregué las plataformas a mi cargo.',
         ] },
         { when: 'May 2025 — Oct 2025', role: 'Tech HR Intern', org: 'Upstart 13', hook: 'Construí y manejé el sitio interno de RR. HH.: un plugin propio para WordPress + Moodle con un solo login.', details: [
           'Hice y estuve a cargo del sitio interno de RR. HH., un plugin de WordPress y Moodle para el onboarding de quien entra a la empresa.',
