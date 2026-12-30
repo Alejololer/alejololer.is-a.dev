@@ -40,7 +40,7 @@ export const t = {
     about: {
       title: 'I go looking for the friction people stopped noticing, and make it simple.',
       sub: 'Days into hours. Mostly with LLMs.',
-      body: "I'm Carlos Alejandro Alemán, better known as Alejololer. I like getting to the root of a problem, fixing it without over-engineering, and making the fix look as good as it works. I'm a Software Engineer at Upstart 13, where I own auth, the data model and the frontend architecture of an AI platform built on the Claude Agent SDK. Before that I built LLM features that turned messy client documents into structured data and cut drafting time from days to hours. On the side I design and ship websites for small businesses that actually get found, which mostly means turning tech-speak into plain language. I graduated from Escuela Politécnica Nacional. I'm Azure AZ-104 certified and a Claude Certified Developer.",
+      body: "I'm Carlos Alejandro Alemán, better known as Alejololer. I like getting to the root of a problem, fixing it without over-engineering, and making the fix look as good as it works. I'm a Software Engineer at Upstart 13, where I own auth, the data model and the frontend architecture of an AI platform built on the Claude Agent SDK. I've also built LLM features that turn messy client documents into structured data and cut drafting time from days to hours. On the side I design and ship websites for small businesses that actually get found, which mostly means turning tech-speak into plain language. I graduated from Escuela Politécnica Nacional. I'm Azure AZ-104 certified and a Claude Certified Developer.",
       term: [['name', 'Carlos Alejandro Alemán'], ['role', 'Junior Software Engineer @ Upstart 13'], ['stack', 'TypeScript · React · Django · LLMs · Azure'], ['location', 'Quito, Ecuador'], ['status', "just chillin'"]],
     },
     ikigai: {
@@ -59,17 +59,17 @@ export const t = {
           'Stabilized failing Azure dev/test environments (env variables, logging), unblocking QA and team builds.',
           'Trained the incoming intern through structured shadowing and handed off the onboarding platforms.',
         ] },
-        { when: 'May 2025 — Oct 2025', role: 'Tech HR Intern', org: 'Upstart 13', hook: 'Automated onboarding with a custom WordPress + Moodle plugin. One login, zero copy-paste.', details: [
-          'Built a WordPress and Moodle plugin that automated new-hire onboarding.',
+        { when: 'May 2025 — Oct 2025', role: 'Tech HR Intern', org: 'Upstart 13', hook: 'Built and owned the internal HR site: a custom WordPress + Moodle plugin with one login.', details: [
+          'Built and owned the internal HR site, a WordPress and Moodle plugin for new-hire onboarding.',
           'Implemented unified login and progress sync between the intranet and Moodle.',
         ] },
         { when: '2025 — now', role: 'Freelance Web Developer', org: 'Independent', hook: 'Websites for local businesses, from first call to launch day.', details: [
           'Built and deployed websites for small businesses with Next.js and Astro on Vercel, managing each project directly with the client.',
         ] },
-        { when: 'Sep 2024 — Apr 2025', role: 'Software Developer', org: 'Sagat Farm', hook: '~30% less bug downtime, 20–40% faster queries, "Best Intern of the Cycle."', details: [
-          'Delivered 6+ web and mobile features for a floriculture operations system; automated deployments with GitHub Actions.',
-          'Cut bug-related downtime ~30% and sped up key queries 20–40% with refactors and parameterized SQL.',
-          'Named "Best Intern of the Cycle" and promoted to developer after resolving 10+ bugs across three internal tools.',
+        { when: 'Aug 2024 — Apr 2025', role: 'Software Developer', org: 'Sagat Farm', hook: 'On call for software 4+ flower farms run on daily. ~30% less downtime, 20–40% faster queries.', details: [
+          'Delivered 6+ web and mobile features for a floriculture operations system used daily by 4+ large flower farms in Ecuador; automated deployments with GitHub Actions.',
+          'Was the on-call engineer for production issues, as intern and developer, fixing failures at the root cause. Cut downtime ~30% and sped up key queries 20–40% with refactors and parameterized SQL.',
+          'Started as an intern (Aug–Oct 2024), named "Best Intern of the Cycle" and promoted to developer.',
         ] },
       ],
     },
@@ -142,7 +142,7 @@ export const t = {
     about: {
       title: 'Encuentro las fricciones que la gente ya aprendió a ignorar y las convierto en soluciones simples.',
       sub: 'Convierto días en horas. Casi siempre con LLMs.',
-      body: 'Soy Carlos Alejandro Alemán, aunque en internet me conocen como Alejololer. Me gusta llegar a la raíz de un problema, resolverlo sin sobreingeniería y que la solución se vea tan bien como funciona. Trabajo como ingeniero de software en Upstart 13, en una plataforma de IA hecha con el Claude Agent SDK; ahí me toca la autenticación, el modelo de datos y cómo está armado el frontend. Antes hice funciones con LLMs que leen documentos de clientes y sacan lo importante, así que un borrador que tomaba días ahora sale en horas. Aparte diseño sitios web para negocios locales que de verdad aparecen cuando alguien los busca, y ahí me toca traducir lo técnico a un idioma que cualquiera entienda. Me gradué de la Politécnica Nacional y tengo dos certificaciones: Azure AZ-104 y Claude Certified Developer.',
+      body: 'Soy Carlos Alejandro Alemán, aunque en internet me conocen como Alejololer. Me gusta llegar a la raíz de un problema, resolverlo sin sobreingeniería y que la solución se vea tan bien como funciona. Trabajo como ingeniero de software en Upstart 13, en una plataforma de IA hecha con el Claude Agent SDK; ahí me toca la autenticación, el modelo de datos y cómo está armado el frontend. También hice funciones con LLMs que leen documentos de clientes y sacan lo importante, así que un borrador que tomaba días ahora sale en horas. Aparte diseño sitios web para negocios locales que de verdad aparecen cuando alguien los busca, y ahí me toca traducir lo técnico a un idioma que cualquiera entienda. Me gradué de la Politécnica Nacional y tengo dos certificaciones: Azure AZ-104 y Claude Certified Developer.',
       term: [['nombre', 'Carlos Alejandro Alemán'], ['rol', 'Junior Software Engineer @ Upstart 13'], ['stack', 'TypeScript · React · Django · LLMs · Azure'], ['ubicación', 'Quito, Ecuador'], ['estado', "just chillin'"]],
     },
     ikigai: {
@@ -159,19 +159,19 @@ export const t = {
           'Ayudé a que el equipo empezara a diseñar la arquitectura antes de programar y a que cada parte del producto tuviera un responsable claro.',
           'Hice funciones con la API de OpenAI (Django, Next.js) que sacan datos estructurados de documentos de clientes. Lo que antes eran días de redacción pasó a ser cuestión de horas, y se probó con 2 clientes.',
           'Puse a funcionar de nuevo los entornos de desarrollo y pruebas en Azure, que tenían las variables de entorno desconectadas y ningún log, y QA y el equipo pudieron volver a trabajar.',
-          'Formé al pasante que tomó mi lugar, trabajando lado a lado con él, y le dejé las plataformas de onboarding.',
+          'Formé a la persona que tomó mi lugar en la pasantía, trabajando lado a lado, y le dejé las plataformas de onboarding.',
         ] },
-        { when: 'May 2025 — Oct 2025', role: 'Tech HR Intern', org: 'Upstart 13', hook: 'Onboarding automatizado con un plugin propio para WordPress + Moodle. Un login, cero copiar y pegar.', details: [
-          'Hice un plugin de WordPress y Moodle que se encarga solo del onboarding de quien entra a la empresa.',
+        { when: 'May 2025 — Oct 2025', role: 'Tech HR Intern', org: 'Upstart 13', hook: 'Construí y manejé el sitio interno de RR. HH.: un plugin propio para WordPress + Moodle con un solo login.', details: [
+          'Hice y estuve a cargo del sitio interno de RR. HH., un plugin de WordPress y Moodle para el onboarding de quien entra a la empresa.',
           'Logré que la intranet y Moodle compartieran un solo login y el avance de cada persona.',
         ] },
         { when: '2025 — hoy', role: 'Desarrollador web freelance', org: 'Independiente', hook: 'Sitios para negocios locales, desde la primera llamada hasta el lanzamiento.', details: [
           'Construyo y publico sitios para pequeños negocios con Next.js y Astro en Vercel, trabajando directo con cada cliente.',
         ] },
-        { when: 'Sep 2024 — Abr 2025', role: 'Desarrollador de software', org: 'Sagat Farm', hook: '~30% menos caídas por bugs, consultas 20–40% más rápidas, "Mejor pasante del ciclo".', details: [
-          'Entregué más de 6 funciones web y móviles para el sistema que maneja la operación de una florícola, y automaticé sus despliegues con GitHub Actions.',
-          'Bajé cerca de un 30% las caídas por bugs y las consultas clave quedaron entre 20 y 40% más rápidas, refactorizando código viejo y parametrizando el SQL.',
-          'Me eligieron "Mejor pasante del ciclo" y pasé a desarrollador después de resolver más de 10 bugs en tres herramientas internas.',
+        { when: 'Ago 2024 — Abr 2025', role: 'Desarrollador de software', org: 'Sagat Farm', hook: 'De guardia para un sistema que usan a diario 4+ florícolas. ~30% menos caídas, consultas 20–40% más rápidas.', details: [
+          'Entregué más de 6 funciones web y móviles para un sistema que usan a diario al menos 4 florícolas grandes de Ecuador, y automaticé sus despliegues con GitHub Actions.',
+          'Estuve de guardia para los incidentes en producción, como pasante y como desarrollador, y arreglaba cada falla desde la causa raíz. Bajé cerca de un 30% las caídas y las consultas clave quedaron entre 20 y 40% más rápidas.',
+          'Entré como pasante (ago–oct 2024), me eligieron "Mejor pasante del ciclo" y pasé a desarrollador.',
         ] },
       ],
     },
